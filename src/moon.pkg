@@ -1,0 +1,8 @@
+options(
+  link: {
+    "js": {
+      "exports": ["start_match", "phase", "current_player", "current_round", "total_turns", "question_id", "question_text", "question_category", "choice_text", "correct_choice", "explanation", "ready", "submit", "advance", "score", "correct_count", "done_count", "winner", "duration_ms", "player_count", "bank_size", "last_points", "song_category_count", "song_category_at", "song_add_category", "song_rename_category", "song_remove_category", "song_add_track", "song_edit_track", "song_remove_track", "song_track_count", "song_id_at", "song_title", "song_artist", "song_genre", "song_category", "song_pool_count", "song_start", "song_phase", "song_current_player", "song_round", "song_turns", "song_players", "song_clip_ms", "song_limit_ms", "song_current_id", "song_option_count", "song_option_title", "song_reveal", "song_ready", "song_submit", "song_advance", "song_score", "song_hits", "song_done", "song_winner"],
+      "format": "esm",
+    },
+  },
+)

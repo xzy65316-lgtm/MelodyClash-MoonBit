@@ -1,0 +1,26 @@
+name: MoonBit check and tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit official toolchain
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moonbit-install.sh"
+          bash "$RUNNER_TEMP/moonbit-install.sh"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build and test MoonBit
+        run: |
+          moon version --all
+          moon check --target js
+          moon test --target js
+          moon build --target js
+          python3 build-demo.py
+          node qa-custom.mjs
+          (cd lan-text && node qa-lan.mjs)

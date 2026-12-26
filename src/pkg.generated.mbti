@@ -1,0 +1,126 @@
+// Generated file, DON'T EDIT IT
+package "melody-clash/duel"
+
+// Values
+pub fn advance() -> Int32
+
+pub fn bank_size() -> Int32
+
+pub fn choice_text(Int32) -> String
+
+pub fn correct_choice() -> Int32
+
+pub fn correct_count(Int32) -> Int32
+
+pub fn current_player() -> Int32
+
+pub fn current_round() -> Int32
+
+pub fn done_count(Int32) -> Int32
+
+pub fn duration_ms() -> Int32
+
+pub fn explanation() -> String
+
+pub fn last_points() -> Int32
+
+pub fn phase() -> Int32
+
+pub fn player_count() -> Int32
+
+pub fn question_category() -> Int32
+
+pub fn question_id() -> Int32
+
+pub fn question_text() -> String
+
+pub fn ready(Int32) -> Int32
+
+pub fn score(Int32) -> Int32
+
+pub fn song_add_category(String) -> Int32
+
+pub fn song_add_track(String, String, String, String) -> Int32
+
+pub fn song_advance() -> Int32
+
+pub fn song_artist(Int32) -> String
+
+pub fn song_category(Int32) -> String
+
+pub fn song_category_at(Int32) -> String
+
+pub fn song_category_count() -> Int32
+
+pub fn song_clip_ms() -> Int32
+
+pub fn song_current_id() -> Int32
+
+pub fn song_current_player() -> Int32
+
+pub fn song_done(Int32) -> Int32
+
+pub fn song_edit_track(Int32, String, String, String, String) -> Int32
+
+pub fn song_genre(Int32) -> String
+
+pub fn song_hits(Int32) -> Int32
+
+pub fn song_id_at(Int32) -> Int32
+
+pub fn song_limit_ms() -> Int32
+
+pub fn song_option_count() -> Int32
+
+pub fn song_option_title(Int32) -> String
+
+pub fn song_phase() -> Int32
+
+pub fn song_players() -> Int32
+
+pub fn song_pool_count(String, String, String) -> Int32
+
+pub fn song_ready(Int32) -> Int32
+
+pub fn song_remove_category(String) -> Int32
+
+pub fn song_remove_track(Int32) -> Int32
+
+pub fn song_rename_category(String, String) -> Int32
+
+pub fn song_reveal() -> Int32
+
+pub fn song_round() -> Int32
+
+pub fn song_score(Int32) -> Int32
+
+pub fn song_start(Int32, Int32, Int32, String, String, String, Int32) -> Int32
+
+pub fn song_submit(Int32, Int32, Int32) -> Int32
+
+pub fn song_title(Int32) -> String
+
+pub fn song_track_count() -> Int32
+
+pub fn song_turns() -> Int32
+
+pub fn song_winner() -> Int32
+
+pub fn start_match(Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn submit(Int32, Int32, Int32) -> Int32
+
+pub fn total_turns() -> Int32
+
+pub fn winner() -> Int32
+
+// Errors
+
+// Types and methods
+type Match
+
+type Question
+
+// Type aliases
+
+// Traits
