@@ -41,7 +41,7 @@ function halt(){
  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}clipStopped=true;
 }
 function stopClip(){if(clipStopped)return;clipStopped=true;if(audio)audio.pause();$('clipState').textContent='片段结束，请选择歌名';$('clipFill').style.width='0%';}
-function home(){halt();show('game',false);show('setup',true);renderLibrary();}
+function home(){halt();core.song_cancel();show('game',false);show('setup',true);renderLibrary();}
 function scoreboard(){
  $('scores').replaceChildren();$('scores').style.gridTemplateColumns=core.song_players()===1?'1fr':'repeat(2,minmax(0,1fr))';let done=0;
  for(let i=0;i<core.song_players();i++){const b=text('div','','scorebox'+(core.song_current_player()===i&&core.song_phase()!==4?' active':''));const m=text('div','','');m.append(text('div',names[i],'pname'),text('small','已答 '+core.song_done(i)+' / '+config.rounds+' 题'));b.append(m,text('strong',core.song_hits(i)+' 对'));$('scores').append(b);done+=core.song_done(i);}

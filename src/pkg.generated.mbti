@@ -46,6 +46,8 @@ pub fn song_advance() -> Int32
 
 pub fn song_artist(Int32) -> String
 
+pub fn song_cancel() -> Unit
+
 pub fn song_category(Int32) -> String
 
 pub fn song_category_at(Int32) -> String

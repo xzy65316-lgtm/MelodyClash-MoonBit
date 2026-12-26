@@ -43,3 +43,5 @@ node qa-custom.mjs
 
 ## 持续集成
 仓库配置 GitHub Actions 标准 Linux 运行器，执行 MoonBit check/test/build、离线页面打包和两个 Node 验收测试；未确认 CI 运行结果前，以本地测试记录为准。
+
+比赛进行期间曲库由 MoonBit 锁定，防止回合中的答案或类别被改写；退出或结算后可继续编辑。

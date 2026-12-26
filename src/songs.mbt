@@ -31,11 +31,13 @@ pub fn song_category_at(i : Int) -> String {
   if i < 0 || i >= catalog.categories.length() { "" } else { catalog.categories[i] }
 }
 pub fn song_add_category(name : String) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   if name == "" || find_category(name) >= 0 || catalog.categories.length() >= 50 { return -1 }
   catalog.categories.push(name)
   0
 }
 pub fn song_rename_category(old : String, name : String) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   let i = find_category(old)
   if i <= 0 || name == "" || find_category(name) >= 0 { return -1 }
   catalog.categories[i] = name
@@ -45,6 +47,7 @@ pub fn song_rename_category(old : String, name : String) -> Int {
   0
 }
 pub fn song_remove_category(name : String) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   let i = find_category(name)
   if i <= 0 { return -1 }
   let next : Array[String] = []
@@ -68,6 +71,7 @@ fn valid_metadata(title : String, artist : String, genre : String, category : St
   title != "" && artist != "" && genre != "" && find_category(category) >= 0 && title_available(title, ignore)
 }
 pub fn song_add_track(title : String, artist : String, genre : String, category : String) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   if catalog.tracks.length() >= 200 || !valid_metadata(title, artist, genre, category, -1) { return -1 }
   let id = catalog.next_id
   catalog.next_id = id + 1
@@ -75,12 +79,14 @@ pub fn song_add_track(title : String, artist : String, genre : String, category 
   id
 }
 pub fn song_edit_track(id : Int, title : String, artist : String, genre : String, category : String) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   let i = find_track(id)
   if i < 0 || !valid_metadata(title, artist, genre, category, id) { return -1 }
   catalog.tracks[i] = {id, title, artist, genre, category}
   0
 }
 pub fn song_remove_track(id : Int) -> Int {
+  if sg.phase > 0 && sg.phase < 4 { return -3 }
   if find_track(id) < 0 { return -1 }
   let next : Array[Track] = []
   for i = 0; i < catalog.tracks.length(); i = i + 1 {
@@ -167,6 +173,13 @@ pub fn song_start(players : Int, rounds : Int, level : Int, artist : String, gen
   sg.done = [0,0]; sg.last = 0
   0
 }
+pub fn song_cancel() -> Unit {
+  sg.phase = 0
+  sg.turns = 0
+  sg.cursor = 0
+  sg.order = []
+  sg.opts = []
+}
 pub fn song_phase() -> Int { sg.phase }
 pub fn song_current_player() -> Int { sg.cursor % sg.players }
 pub fn song_round() -> Int { sg.cursor / sg.players + 1 }
@@ -216,6 +229,7 @@ pub fn song_winner() -> Int {
 }
 
 fn mock_catalog() -> Unit {
+  song_cancel()
   catalog.tracks=[]; catalog.categories=["未分类"];catalog.next_id=1
   ignore(song_add_category("专场"))
   for i=0;i<6;i=i+1 {
@@ -267,4 +281,16 @@ test "correct count alone decides winner and equal hits draw" {
   assert_eq(song_ready(0),0);assert_eq(song_submit(0,song_answer_index(),0),100);assert_eq(song_advance(),0)
   assert_eq(song_ready(1),0);assert_eq(song_submit(1,song_answer_index(),9999),100);assert_eq(song_advance(),0)
   assert_eq(song_hits(0),1);assert_eq(song_hits(1),1);assert_eq(song_winner(),-1)
+}
+
+test "catalog locked during match and cancel restores editing" {
+  mock_catalog()
+  assert_eq(song_start(2, 2, 1, "", "", "", 99), 0)
+  assert_eq(song_remove_track(1), -3)
+  assert_eq(song_edit_track(1, "改变", "测试", "测试", "专场"), -3)
+  assert_eq(song_remove_category("专场"), -3)
+  song_cancel()
+  assert_eq(song_phase(), 0)
+  assert_eq(song_remove_track(1), 0)
+  assert_eq(song_remove_category("专场"), 0)
 }
