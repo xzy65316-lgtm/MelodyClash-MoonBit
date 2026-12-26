@@ -23,4 +23,6 @@ jobs:
           moon build --target js
           python3 build-demo.py
           node qa-custom.mjs
+          node qa-manifest.mjs
+          node qa-artifact.mjs
           (cd lan-text && node qa-lan.mjs)
