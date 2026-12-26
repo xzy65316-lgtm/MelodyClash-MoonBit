@@ -78,7 +78,7 @@ function halt(){
  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}clipStopped=true;
 }
 function stopClip(){if(clipStopped)return;clipStopped=true;if(audio)audio.pause();$('clipState').textContent='片段结束，请选择歌名';$('clipFill').style.width='0%';}
-function home(){halt();core.song_cancel();show('game',false);show('setup',true);renderLibrary();}
+function home(){halt();core.song_cancel();show('game',false);show('setup',true);renderLibrary();$('catalogSearch').focus?.();}
 function scoreboard(){
  $('scores').replaceChildren();$('scores').style.gridTemplateColumns=core.song_players()===1?'1fr':'repeat(2,minmax(0,1fr))';let done=0;
  for(let i=0;i<core.song_players();i++){const b=text('div','','scorebox'+(core.song_current_player()===i&&core.song_phase()!==4?' active':''));const m=text('div','','');m.append(text('div',names[i],'pname'),text('small','已答 '+core.song_done(i)+' / '+config.rounds+' 题'));b.append(m,text('strong',core.song_hits(i)+' 对'));$('scores').append(b);done+=core.song_done(i);}
@@ -86,8 +86,8 @@ function scoreboard(){
 }
 function render(){
  scoreboard();const p=core.song_phase();show('handoff',p===1);show('questionPanel',p===2||p===3);show('result',p===4);
- if(p===1){$('turn').textContent='第 '+core.song_round()+' / '+config.rounds+' 轮';$('who').textContent=names[core.song_current_player()]+'，轮到你了！';$('audioNotice').textContent='';$('ready').disabled=false;}
- if(p===4){const w=core.song_winner();$('win').textContent=core.song_players()===1?'挑战完成！':w===-1?'平局！':names[w]+' 获胜！';$('cards').replaceChildren();for(let i=0;i<core.song_players();i++){const a=text('div','','resultcard');a.append(text('div',names[i],'title'),text('strong',core.song_hits(i)+' 对'),text('p','共答 '+core.song_done(i)+' 题 · '+core.song_score(i)+' 分','smallnote'));$('cards').append(a);}}
+ if(p===1){$('turn').textContent='第 '+core.song_round()+' / '+config.rounds+' 轮';$('who').textContent=names[core.song_current_player()]+'，轮到你了！';$('audioNotice').textContent='';$('ready').disabled=false;$('ready').focus?.();}
+ if(p===4){const w=core.song_winner();$('win').textContent=core.song_players()===1?'挑战完成！':w===-1?'平局！':names[w]+' 获胜！';$('cards').replaceChildren();for(let i=0;i<core.song_players();i++){const a=text('div','','resultcard');a.append(text('div',names[i],'title'),text('strong',core.song_hits(i)+' 对'),text('p','共答 '+core.song_done(i)+' 题 · '+core.song_score(i)+' 分','smallnote'));$('cards').append(a);}$('win').focus?.();}
 }
 async function ready(){
  if(starting||core.song_phase()!==1)return;halt();starting=true;$('ready').disabled=true;$('audioNotice').textContent='准备本地音频…';
@@ -102,11 +102,11 @@ async function ready(){
  starting=false;launch=performance.now();clipStopped=false;render();$('label').textContent=names[core.song_current_player()]+' · 第 '+core.song_round()+' 轮';
  $('clipState').textContent='正在播放 · 最多 '+core.song_clip_ms()/1000+' 秒';$('clipFill').style.width='100%';$('answers').replaceChildren();show('feedback',false);show('next',false);
  for(let i=0;i<core.song_option_count();i++){const b=text('button','','answer');b.append(text('span',String(i+1),'letter'),text('span',core.song_option_title(i),'atxt'));b.onclick=()=>answer(i);$('answers').append(b);}
- interval=setInterval(tick,80);clipTimer=setTimeout(stopClip,core.song_clip_ms());if(audio.ended)stopClip();tick();
+ interval=setInterval(tick,80);clipTimer=setTimeout(stopClip,core.song_clip_ms());if(audio.ended)stopClip();tick();$('answers').children[0]?.focus?.();
  }catch(e){if(serial===generation){halt();$('audioNotice').textContent='无法播放此文件：浏览器可能不支持编码，请换一份可播放的本地音频。';$('ready').disabled=false;}}
 }
-function tick(){const elapsed=Math.floor(performance.now()-launch),left=Math.max(0,core.song_limit_ms()-elapsed);$('timer').textContent=Math.ceil(left/1000)+'s';if(!clipStopped){$('clipFill').style.width=(Math.max(0,core.song_clip_ms()-elapsed)*100/core.song_clip_ms())+'%';if(elapsed>=core.song_clip_ms())stopClip();}if(left===0)answer(-1);}
-function answer(i){const elapsed=Math.max(0,Math.floor(performance.now()-launch)),ret=core.song_submit(core.song_current_player(),i,elapsed);if(ret<0)return;const actual=core.song_reveal(),id=core.song_current_id();halt();$('clipState').textContent='播放已停止';scoreboard();Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;b.classList.add(n===actual?'correct':n===i?'wrong':'dim')});$('verdict').textContent=ret>0?'正确！ +1 题':'未答对 · 0 分';$('reveal').textContent='歌名：'+core.song_title(id)+' · 歌手：'+core.song_artist(id)+' · 曲风：'+core.song_genre(id);show('feedback',true);show('next',true);}
+function tick(){const elapsed=Math.floor(performance.now()-launch),left=Math.max(0,core.song_limit_ms()-elapsed);const countdown=Math.ceil(left/1000)+'s';if($('timer').textContent!==countdown)$('timer').textContent=countdown;if(!clipStopped){$('clipFill').style.width=(Math.max(0,core.song_clip_ms()-elapsed)*100/core.song_clip_ms())+'%';if(elapsed>=core.song_clip_ms())stopClip();}if(left===0)answer(-1);}
+function answer(i){const elapsed=Math.max(0,Math.floor(performance.now()-launch)),ret=core.song_submit(core.song_current_player(),i,elapsed);if(ret<0)return;const actual=core.song_reveal(),id=core.song_current_id();halt();$('clipState').textContent='播放已停止';scoreboard();Array.from($('answers').children).forEach((b,n)=>{b.disabled=true;b.classList.add(n===actual?'correct':n===i?'wrong':'dim');if(n===actual)b.append(text('span','正确答案','pill'));else if(n===i)b.append(text('span','你的选择','pill'))});$('verdict').textContent=ret>0?'正确！ +1 题':'未答对 · 0 分';$('reveal').textContent='歌名：'+core.song_title(id)+' · 歌手：'+core.song_artist(id)+' · 曲风：'+core.song_genre(id);show('feedback',true);show('next',true);$('next').focus?.();}
 function start(reuse=false){halt();if(!reuse){config={starter:0,players:Number($('players').value),rounds:Number($('rounds').value),level:Number($('level').value),artist:$('filterArtist').value,genre:$('filterGenre').value,cat:$('filterCat').value};names=[$('name1').value.trim()||'玩家一',$('name2').value.trim()||'玩家二'];}const r=core.song_start(config.players,config.rounds,config.level,config.artist,config.genre,config.cat,Math.floor(Math.random()*65521));if(r!==0){$('gameNotice').textContent='匹配歌曲不足，请降低题量或放宽筛选。';return;}if(reuse&&config.players===2)config.starter=1-config.starter;core.song_set_starter(config.starter);show('setup',false);show('game',true);render();}
 $('saveTrack').disabled=false;$('saveTrack').onclick=save;$('cancelEdit').onclick=resetForm;
 $('addCat').onclick=()=>{const r=core.song_add_category($('catName').value.trim());$('catNotice').textContent=r===0?'类目已添加。':'类目不能为空或重复。';if(r===0){$('catName').value='';renderLibrary();}};
