@@ -15,13 +15,13 @@ $('game').hidden=true;
 const listeners={};
 globalThis.document={getElementById:$,createElement:()=>new El(),addEventListener:(e,fn)=>listeners[e]=fn,hidden:false};
 globalThis.window={addEventListener:()=>{}};globalThis.confirm=()=>true;
-let time=1000, intervalCb=null, timeoutCb=null, pauseCount=0, plays=0, rejectPlay=false, created=[],revoked=[];
+let time=1000, intervalCb=null, timeoutCb=null, pauseCount=0, plays=0, rejectPlay=false, pendingPlay=false, resolvePlay=null, created=[],revoked=[];
 Object.defineProperty(globalThis,'performance',{value:{now:()=>time}});
 globalThis.setInterval=fn=>{intervalCb=fn;return 1};globalThis.clearInterval=()=>{intervalCb=null};
 globalThis.setTimeout=fn=>{timeoutCb=fn;return 1};globalThis.clearTimeout=()=>{timeoutCb=null};
 globalThis.URL.createObjectURL=f=>{assert.equal(f.type,'audio/wav');const u='blob:mock-'+created.length;created.push(u);return u;};
 globalThis.URL.revokeObjectURL=u=>revoked.push(u);
-globalThis.Audio=class {constructor(){this.currentTime=0;this.events={};}addEventListener(e,f){this.events[e]=f;}play(){plays++;return rejectPlay?Promise.reject(Error('unsupported')):Promise.resolve();}pause(){pauseCount++}removeAttribute(){this.src=''}load(){}};
+globalThis.Audio=class {constructor(){this.currentTime=0;this.events={};}addEventListener(e,f){this.events[e]=f;}play(){plays++;return rejectPlay?Promise.reject(Error('unsupported')):pendingPlay?new Promise(resolve=>{resolvePlay=resolve}):Promise.resolve();}pause(){pauseCount++}removeAttribute(){this.src=''}load(){}};
 const script=html.match(/<script type="module">([\s\S]+?)<\/script>/)[1];
 const coreUrl=script.match(/import \* as core from '([^']+)'/)[1];
 const core=await import(coreUrl);
@@ -43,6 +43,7 @@ $('filterArtist').value='测试歌手A';$('filterArtist').onchange();$('filterGe
 $('start').click();assert.equal($('handoff').hidden,false);assert.equal($('questionPanel').hidden,true);
 rejectPlay=true;await $('ready').click();assert.equal(core.song_phase(),1);assert.match($('audioNotice').textContent,/无法播放/);
 rejectPlay=false;
+pendingPlay=true;const pending=$('ready').click();assert.equal(core.song_phase(),1);timeoutCb();assert.match($('audioNotice').textContent,/超时/);assert.equal($('ready').disabled,false);resolvePlay();await pending;assert.equal(core.song_phase(),1);pendingPlay=false;
 for(let n=0;n<4;n++){
  await $('ready').click();assert.equal(core.song_phase(),2);assert.equal(core.song_clip_ms(),3000);assert.equal($('answers').children.length,4);
  const before=pauseCount;time+=3000;timeoutCb();assert.ok(pauseCount>before);assert.match($('clipState').textContent,/片段结束/);

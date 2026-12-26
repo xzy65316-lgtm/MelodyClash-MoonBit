@@ -1,7 +1,7 @@
 import * as core from './core.mjs';
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).hidden=!on;
-const files=new Map();let editId=-1,config=null,names=[],audio=null,blobUrl=null,interval=null,clipTimer=null,launch=0,generation=0,starting=false,clipStopped=true;
+const files=new Map();let editId=-1,config=null,names=[],audio=null,blobUrl=null,interval=null,clipTimer=null,loadingTimer=null,launch=0,generation=0,starting=false,clipStopped=true;
 const text=(tag,value,cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=value;return e;};
 const metadata=()=>({title:$('title').value.trim(),artist:$('artist').value.trim(),genre:$('genre').value.trim(),cat:$('trackCategory').value});
 const ids=()=>Array.from({length:core.song_track_count()},(_,i)=>core.song_id_at(i));
@@ -36,7 +36,7 @@ function save(){
 }
 function updatePool(){const n=core.song_pool_count($('filterArtist').value,$('filterGenre').value,$('filterCat').value);const min=Math.max(Number($('players').value)*Number($('rounds').value),Number($('level').value)===0?3:4);$('pool').textContent='符合筛选 '+n+' 首 · 本局至少需要 '+min+' 首';$('start').disabled=n<min;show('p2',$('players').value==='2');}
 function halt(){
- generation++;starting=false;if(interval!==null)clearInterval(interval);if(clipTimer!==null)clearTimeout(clipTimer);interval=null;clipTimer=null;
+ generation++;starting=false;if(interval!==null)clearInterval(interval);if(clipTimer!==null)clearTimeout(clipTimer);if(loadingTimer!==null)clearTimeout(loadingTimer);interval=null;clipTimer=null;loadingTimer=null;
  if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=null;}
  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}clipStopped=true;
 }
@@ -57,13 +57,15 @@ async function ready(){
  const serial=generation, f=files.get(core.song_current_id());if(!f){$('audioNotice').textContent='未找到本地音频，请退出后重新添加。';starting=false;$('ready').disabled=false;return;}
  try{blobUrl=URL.createObjectURL(f);audio=new Audio();audio.preload='auto';audio.src=blobUrl;
  audio.addEventListener('ended',()=>{if(generation===serial)stopClip()});audio.addEventListener('timeupdate',()=>{if(generation===serial&&audio&&audio.currentTime*1000>=core.song_clip_ms())stopClip()});audio.addEventListener('error',()=>{if(generation===serial&&core.song_phase()===2){stopClip();$('clipState').textContent='音频播放出错，可退出本局重新选择。';}});
+ loadingTimer=setTimeout(()=>{if(serial===generation&&starting){halt();$('audioNotice').textContent='播放准备超时，请换一份本地音频或重新点击播放。';$('ready').disabled=false;}},8000);
  await audio.play();
  if(serial!==generation||$('game').hidden)return;
+ if(loadingTimer!==null){clearTimeout(loadingTimer);loadingTimer=null;}
  if(core.song_ready(core.song_current_player())!==0){halt();return;}
  starting=false;launch=performance.now();clipStopped=false;render();$('label').textContent=names[core.song_current_player()]+' · 第 '+core.song_round()+' 轮';
  $('clipState').textContent='正在播放 · 最多 '+core.song_clip_ms()/1000+' 秒';$('clipFill').style.width='100%';$('answers').replaceChildren();show('feedback',false);show('next',false);
  for(let i=0;i<core.song_option_count();i++){const b=text('button','','answer');b.append(text('span',String(i+1),'letter'),text('span',core.song_option_title(i),'atxt'));b.onclick=()=>answer(i);$('answers').append(b);}
- interval=setInterval(tick,80);clipTimer=setTimeout(stopClip,core.song_clip_ms());tick();
+ interval=setInterval(tick,80);clipTimer=setTimeout(stopClip,core.song_clip_ms());if(audio.ended)stopClip();tick();
  }catch(e){if(serial===generation){halt();$('audioNotice').textContent='无法播放此文件：浏览器可能不支持编码，请换一份可播放的本地音频。';$('ready').disabled=false;}}
 }
 function tick(){const elapsed=Math.floor(performance.now()-launch),left=Math.max(0,core.song_limit_ms()-elapsed);$('timer').textContent=Math.ceil(left/1000)+'s';if(!clipStopped){$('clipFill').style.width=(Math.max(0,core.song_clip_ms()-elapsed)*100/core.song_clip_ms())+'%';if(elapsed>=core.song_clip_ms())stopClip();}if(left===0)answer(-1);}
@@ -76,6 +78,6 @@ $('removeCat').onclick=()=>{if(confirm('删除类目并将归属歌曲移到未�
 for(const id of ['filterArtist','filterGenre','filterCat','players','rounds','level'])$(id).onchange=updatePool;
 $('start').onclick=()=>start();$('ready').onclick=ready;$('next').onclick=()=>{if(core.song_advance()===0)render();};$('exit').onclick=()=>{if(confirm('退出本局？歌单会保留到当前页面关闭。'))home();};$('back').onclick=home;$('again').onclick=()=>start(true);
 document.addEventListener('keydown',e=>{if(core.song_phase()===2&&!$('game').hidden&&/^[1-4]$/.test(e.key)&&Number(e.key)<=core.song_option_count()){e.preventDefault();answer(Number(e.key)-1);}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&core.song_phase()===2&&!$('game').hidden)stopClip();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||$('game').hidden)return;if(starting){halt();$('audioNotice').textContent='返回页面后请重新点击播放。';$('ready').disabled=false;}else if(core.song_phase()===2)stopClip();});
 window.addEventListener('pagehide',halt);
 renderLibrary();
