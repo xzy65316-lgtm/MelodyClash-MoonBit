@@ -1,4 +1,5 @@
 import * as core from './core.mjs';
+import {serializeManifest,parseManifest} from './catalog-manifest.mjs';
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).hidden=!on;
 const files=new Map();let editId=-1,config=null,names=[],audio=null,blobUrl=null,interval=null,clipTimer=null,loadingTimer=null,launch=0,generation=0,starting=false,clipStopped=true;
@@ -34,6 +35,35 @@ function save(){
  if(result<0){$('trackNotice').textContent='保存失败：歌名不可重复，类目须存在，歌曲上限200首。';return;}
  files.set(editId<0?result:editId,f||old);resetForm();$('trackNotice').textContent='已保存在本次浏览器会话。';renderLibrary();
 }
+let templates=[];
+function exportCatalog(){
+ try{
+  const data=serializeManifest(catList(),ids().map(id=>({title:core.song_title(id),artist:core.song_artist(id),genre:core.song_genre(id),category:core.song_category(id)})));
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='melody-clash-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
+  $('manifestNotice').textContent='已导出文字模板，未包含音频和文件路径。';
+ }catch(e){$('manifestNotice').textContent='无法导出：'+e.message;}
+}
+function renderTemplates(){
+ $('templates').replaceChildren();
+ templates.forEach((t,i)=>{
+  const row=text('div','','trackrow'),info=text('div','','trackmeta');info.append(text('b',t.title),text('small',t.artist+' · '+t.genre+' · '+t.category));
+  const b=text('button','填入添加表单','secondary');b.onclick=()=>{
+   const existing=ids().find(id=>core.song_title(id).trim().toLowerCase()===t.title.toLowerCase());
+   if(existing!==undefined){edit(existing);}else{resetForm();}
+   if(!catList().includes(t.category))core.song_add_category(t.category);
+   renderLibrary();$('title').value=t.title;$('artist').value=t.artist;$('genre').value=t.genre;$('trackCategory').value=t.category;
+   $('manifestNotice').textContent='模板字段已填好；选择你有权使用的本地音频并保存。';$('title').focus?.();
+  };
+  const d=text('button','移除模板','secondary');d.onclick=()=>{templates=templates.filter((_,n)=>n!==i);renderTemplates();};
+  const actions=text('div','','mini-actions');actions.append(b,d);row.append(info,actions);$('templates').append(row);
+ });
+}
+async function importCatalog(){
+ const f=$('manifestFile').files?.[0];if(!f||f.size>131072){$('manifestNotice').textContent='请选择128 KB以内的歌单 JSON文件。';return;}
+ try{const manifest=parseManifest(await f.text());templates=manifest.tracks;renderTemplates();$('manifestNotice').textContent='读入 '+templates.length+' 条文字模板；音频仍需逐首本地选择。';}
+ catch(e){$('manifestNotice').textContent='读取失败：'+e.message;}
+}
+$('exportManifest').onclick=exportCatalog;$('importManifest').onclick=importCatalog;
 function updatePool(){const n=core.song_pool_count($('filterArtist').value,$('filterGenre').value,$('filterCat').value);const min=Math.max(Number($('players').value)*Number($('rounds').value),Number($('level').value)===0?3:4);$('pool').textContent='符合筛选 '+n+' 首 · 本局至少需要 '+min+' 首';$('start').disabled=n<min;show('p2',$('players').value==='2');}
 function halt(){
  generation++;starting=false;if(interval!==null)clearInterval(interval);if(clipTimer!==null)clearTimeout(clipTimer);if(loadingTimer!==null)clearTimeout(loadingTimer);interval=null;clipTimer=null;loadingTimer=null;

@@ -20,7 +20,9 @@
 <button class="cta" id="saveTrack" disabled>保存歌曲</button><button class="secondary" id="cancelEdit" hidden>取消编辑</button><p class="status" id="trackNotice" role="status"></p></div>
 <div class="inner"><h3>管理类目</h3><label class="field"><span>新类目名</span><input id="catName" maxlength="50" placeholder="如：好友聚会 / 专场A"></label><button class="secondary" id="addCat">新建类目</button>
 <label class="field"><span>选择已有类目</span><select id="editCat"></select></label><label class="field"><span>改为</span><input id="catNew" maxlength="50"></label><div class="mini-actions"><button class="secondary" id="renameCat">重命名</button><button class="secondary" id="removeCat">删除类目</button></div><p class="smallnote">删除类目后，归属歌曲自动移入“未分类”，不会删除音频。</p><p class="status" id="catNotice"></p></div></div>
-<div id="tracks" class="tracklist"></div></div>
+<div id="tracks" class="tracklist"></div>
+<details class="inner" style="margin-top:15px"><summary><b>歌单文字备份 / 恢复</b></summary><p class="smallnote">仅导出歌名、歌手、曲风、类目为本地 JSON；不含音乐、文件名、路径或比赛记录。导入后逐首重新绑定你的授权音频。</p><button id="exportManifest" class="secondary">导出文字歌单</button>
+<label class="field"><span>导入歌单 JSON（最多128 KB）</span><input id="manifestFile" type="file" accept=".json,application/json"></label><button id="importManifest" class="secondary">读取文字模板</button><p id="manifestNotice" class="status" role="status"></p><div id="templates" class="tracklist"></div></details></div>
 <div class="setupgrid"><div class="panel card"><h2>02 · 创建好友对决</h2>
 <label class="field"><span>游戏模式</span><select id="players"><option value="2">双人同机轮答</option><option value="1">单人练习</option></select></label>
 <div class="row"><label class="field"><span>玩家一</span><input id="name1" value="玩家一" maxlength="16"></label><label class="field" id="p2"><span>玩家二</span><input id="name2" value="玩家二" maxlength="16"></label></div>

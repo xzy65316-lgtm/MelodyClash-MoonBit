@@ -19,7 +19,7 @@ let time=1000, intervalCb=null, timeoutCb=null, pauseCount=0, plays=0, rejectPla
 Object.defineProperty(globalThis,'performance',{value:{now:()=>time}});
 globalThis.setInterval=fn=>{intervalCb=fn;return 1};globalThis.clearInterval=()=>{intervalCb=null};
 globalThis.setTimeout=fn=>{timeoutCb=fn;return 1};globalThis.clearTimeout=()=>{timeoutCb=null};
-globalThis.URL.createObjectURL=f=>{assert.equal(f.type,'audio/wav');const u='blob:mock-'+created.length;created.push(u);return u;};
+globalThis.URL.createObjectURL=f=>{assert.ok(['audio/wav','application/json'].includes(f.type));const u='blob:mock-'+created.length;created.push(u);return u;};
 globalThis.URL.revokeObjectURL=u=>revoked.push(u);
 globalThis.Audio=class {constructor(){this.currentTime=0;this.events={};}addEventListener(e,f){this.events[e]=f;}play(){plays++;return rejectPlay?Promise.reject(Error('unsupported')):pendingPlay?new Promise(resolve=>{resolvePlay=resolve}):Promise.resolve();}pause(){pauseCount++}removeAttribute(){this.src=''}load(){}};
 const script=html.match(/<script type="module">([\s\S]+?)<\/script>/)[1];
@@ -36,6 +36,11 @@ function add(i,artist='测试歌手A',genre='测试曲风'){
 $('title').value='占位';$('artist').value='测试';$('genre').value='测试';$('trackCategory').value='测试专场';$('file').files=[{name:'mock.wav',type:'audio/wav',size:1000}];$('allow').checked=false;$('saveTrack').click();assert.equal(core.song_track_count(),0);
 for(let i=0;i<5;i++)add(i,i<4?'测试歌手A':'测试歌手B');
 assert.equal(core.song_track_count(),5);add(0);assert.equal(core.song_track_count(),5);
+const backup=JSON.stringify({schema:'melody-clash-local-catalog-v1',categories:['导入组'],tracks:[{title:'本地占位模板',artist:'虚构歌手',genre:'虚构曲风',category:'导入组',filename:'discard-me'}]});
+$('manifestFile').files=[{size:backup.length,text:async()=>backup}];await $('importManifest').click();assert.match($('manifestNotice').textContent,/读入 1/);assert.equal(core.song_track_count(),5);
+$('templates').children[0].children[1].children[0].click();assert.equal($('title').value,'本地占位模板');assert.equal($('trackCategory').value,'导入组');assert.equal(core.song_track_count(),5);assert.equal($('file').files.length,0);
+$('exportManifest').click();assert.match($('manifestNotice').textContent,/未包含音频/);timeoutCb();
+
 $('editCat').value='测试专场';$('catNew').value='改名专场';$('renameCat').click();assert.equal(core.song_category(1),'改名专场');
 $('tracks').children[4].children[1].children[0].click();$('title').value='更改占位';$('genre').value='其他曲风';$('saveTrack').click();assert.equal(core.song_title(5),'更改占位');assert.equal(core.song_genre(5),'其他曲风');
 $('tracks').children[4].children[1].children[1].click();assert.equal(core.song_track_count(),4);

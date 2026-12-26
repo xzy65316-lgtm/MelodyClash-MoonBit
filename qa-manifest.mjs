@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {serializeManifest,parseManifest} from './web/catalog-manifest.mjs';
+const rows=[{title:' mock title ',artist:'mock singer',genre:'mock genre',category:'Test',filename:'private.wav',audio:'discard',nickname:'discard'}];
+const data=serializeManifest(['Test'],rows);
+assert.ok(!data.includes('private.wav'));assert.ok(!data.includes('nickname'));assert.ok(!data.includes('audio'));
+const parsed=parseManifest(data);assert.equal(parsed.tracks[0].title,'mock title');assert.equal(Object.keys(parsed.tracks[0]).length,4);
+assert.throws(()=>serializeManifest(['Test'],[...rows,{...rows[0],title:'MOCK TITLE'}]));
+assert.throws(()=>serializeManifest([],rows));assert.throws(()=>parseManifest('x'.repeat(131073)));
+assert.throws(()=>parseManifest('{"schema":"wrong"}'));
+console.log('PASS: bounded and validated metadata-only backups, no filenames/audio/session data, duplicate/fault rejection');
