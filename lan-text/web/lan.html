@@ -7,7 +7,7 @@
 </style>
 <main><header><small>MELODY CLASH / MOONBIT LAN</small><h1>好友联机知识赛</h1><p>同一 Wi-Fi 下两台设备，轮流答题。无需云服务。</p></header>
 <section id="join"><h2>加入同一间房</h2><label>房间 PIN<input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="房主终端显示的 6 位数"></label><label>昵称<input id="name" maxlength="16" placeholder="玩家昵称" autocomplete="off"></label><button id="joinBtn">加入房间</button><details><summary>已有玩家？恢复连接</summary><label>恢复码<input id="restore" autocomplete="off" placeholder="原设备显示的恢复码"></label><button id="restoreBtn">恢复原座位</button></details><p class="muted">请让好友打开相同的房主局域网地址。仅在可信网络使用。</p></section>
-<section id="play" hidden><div id="score" class="score"></div><p id="message" role="status"></p><h2 id="prompt"></h2><article id="choices"></article><p id="reason"></p><button id="action" hidden></button><details><summary>连接恢复码（勿分享给对手）</summary><p class="muted">刷新时自动恢复原座位。如果换设备，请在恢复连接里输入此码。</p><div id="recovery"></div></details></section>
+<section id="play" hidden><div id="score" class="score"></div><p id="message" role="status"></p><h2 id="prompt"></h2><article id="choices"></article><p id="reason"></p><button id="action" hidden></button><button id="closeRoom" hidden>结束房间，换一组好友</button><details><summary>连接恢复码（勿分享给对手）</summary><p class="muted">刷新时自动恢复原座位。如果换设备，请在恢复连接里输入此码。</p><div id="recovery"></div></details></section>
 <p id="error" role="status"></p><footer class="muted">MoonBit 比赛状态与积分 · 原创文字题库 · 单房间局域网 · 不播放音乐</footer></main>
 <script>
 const $=x=>document.getElementById(x);const key='mc-lan-token-v1';let token='',state=null,signature='',busy=false;
@@ -26,10 +26,11 @@ function render(s){
  const sig=JSON.stringify([s.phase,s.turn,s.round,s.answer,s.question,s.you]);if(sig===signature)return;signature=sig;
  $('prompt').textContent=s.question||'';$('reason').textContent=s.reason||'';$('choices').replaceChildren();
  s.choices.forEach((txt,i)=>{const btn=document.createElement('button');btn.textContent=(i+1)+'. '+txt;btn.disabled=!(s.phase===2&&mine);if(i===s.answer)btn.className='good';btn.onclick=()=>act('answer',{choice:i});$('choices').append(btn);});
- const restart=s.phase===4&&s.you===0;$('action').hidden=!(restart||(mine&&(s.phase===1||s.phase===3)));
+ const restart=s.phase===4&&s.you===0;$('closeRoom').hidden=s.you!==0;$('action').hidden=!(restart||(mine&&(s.phase===1||s.phase===3)));
  $('action').textContent=restart?'再来一局':s.phase===1?'准备好，开始':'下一题';$('action').onclick=()=>act(restart?'restart':s.phase===1?'ready':'next');
 }
 async function act(path,args={}){if(busy)return;busy=true;try{render(await call(path,args));}catch(e){$('error').textContent=e.message;}finally{busy=false}}
+$('closeRoom').onclick=async()=>{if(busy||!confirm('结束当前房间？双方都会退出，房主终端将显示新的PIN。'))return;busy=true;try{await call('close');store('');state=null;signature='';$('play').hidden=true;$('join').hidden=false;$('pin').value='';$('error').textContent='房间已结束，新PIN请查看房主终端。';}catch(e){$('error').textContent=e.message}finally{busy=false}};
 $('joinBtn').onclick=async()=>{if(busy)return;busy=true;try{const r=await call('join',{pin:$('pin').value.trim(),name:$('name').value.trim()||'玩家'});store(r.token);render(r.state);}catch(e){$('error').textContent=e.message;}finally{busy=false}};
 $('restoreBtn').onclick=async()=>{if(busy)return;busy=true;const old=token;token=$('restore').value.trim();try{const s=await call('state');store(token);render(s)}catch(e){token=old;$('error').textContent=e.message}finally{busy=false}};
 async function poll(){if(!token||busy)return;busy=true;try{render(await call('state'))}catch(e){if(e.status===403){store('');state=null;signature='';$('play').hidden=true;$('join').hidden=false;}$('error').textContent='连接中断：'+e.message+'。网络恢复后自动重试。';}finally{busy=false}}

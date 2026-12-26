@@ -18,7 +18,7 @@ try {
   const els=new Map(ids.map(x=>[x,new El()]));let online=true;
   const ctx=vm.createContext({fetch:(path,opt)=>online?fetch(base+path,opt):Promise.reject(new Error('offline')),
    sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
-   document:{getElementById:id=>els.get(id),createElement:()=>new El()},setInterval:()=>1,console});
+   document:{getElementById:id=>els.get(id),createElement:()=>new El()},setInterval:()=>1,confirm:()=>true,console});
   vm.runInContext(script,ctx);return {storage,ctx,offline:()=>{online=false},online:()=>{online=true},el:id=>els.get(id),poll:()=>vm.runInContext('poll()',ctx),token:()=>storage.get('mc-lan-token-v1')};
  }
  async function join(b,name){b.el('pin').value=pin;b.el('name').value=name;await b.el('joinBtn').onclick();assert.ok(b.token());}
@@ -46,5 +46,13 @@ try {
  }
  await a.poll();await b.poll();let end=await request('state',{token:tb});assert.deepEqual(end.done,[5,5]);assert.ok([-1,0,1].includes(end.winner));assert.match(b.el('message').textContent,/获胜|平局/);
  await request('restart',{token:tb},409);await a.el('action').onclick();assert.equal((await request('state',{token:tb})).phase,1);
- console.log('PASS: actual local HTTP server + two independent browser-shaped VM clients; PIN, both joins, auth, turn control, private question until reveal, temporary network loss recovery, refresh rejoin, manual token rejoin, answer lock, 5 rounds each, settlement, replay');
+ await request('close',{token:tb},403);
+ const nextPin=new Promise((resolve,reject)=>{child.stdout.on('data',chunk=>{const m=String(chunk).match(/New room PIN: (\d{6})/);if(m)resolve(m[1]);});setTimeout(()=>reject(new Error('new PIN missing')),3000).unref()});
+ await a.el('closeRoom').onclick();const rotated=await nextPin;assert.notEqual(rotated,pin);
+ assert.equal(a.el('join').hidden,false);await b.poll();assert.equal(b.el('join').hidden,false);
+ await request('state',{token:ta},403);await request('state',{token:tb},403);await request('join',{pin,name:'old pin'},403);
+ const newHost=await request('join',{pin:rotated,name:'新玩家1'});const newGuest=await request('join',{pin:rotated,name:'新玩家2'});
+ assert.notEqual(newHost.token,ta);assert.equal(newGuest.state.phase,1);assert.deepEqual(newGuest.state.scores,[0,0]);
+
+ console.log('PASS: actual local HTTP server + two independent browser-shaped VM clients; PIN, both joins, auth, turn control, private question until reveal, temporary network loss recovery, refresh rejoin, manual token rejoin, answer lock, 5 rounds each, settlement, replay, host-only room close, rotated PIN and fresh seats');
 }finally{child.kill()}

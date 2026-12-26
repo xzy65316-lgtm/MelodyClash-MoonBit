@@ -7,7 +7,7 @@ import {performance} from 'node:perf_hooks';
 import * as core from './web/core.mjs';
 const host=process.env.HOST||'127.0.0.1';
 const port=Number(process.env.PORT||8080);
-const pin=process.env.ROOM_PIN||String(crypto.randomInt(100000,1000000));
+let pin=process.env.ROOM_PIN||String(crypto.randomInt(100000,1000000));
 const rounds=5,ms=15000;
 if(!/^\d{6}$/.test(pin))throw new Error('ROOM_PIN must be six digits');
 const players=[];
@@ -57,6 +57,13 @@ const server=http.createServer(async(req,res)=>{
   if(viewer<0)return reply(res,403,{error:'恢复码无效，先加入房间'});
   tick();
   if(url.pathname==='/api/state')return reply(res,200,state(viewer));
+  if(url.pathname==='/api/close'){
+   if(viewer!==0)return reply(res,403,{error:'只有房主可以结束房间'});
+   started=false;deadline=0;players.length=0;
+   let fresh=String(crypto.randomInt(100000,1000000));while(fresh===pin)fresh=String(crypto.randomInt(100000,1000000));pin=fresh;
+   console.log('New room PIN: '+pin);
+   return reply(res,200,{closed:true});
+  }
   if(!started)return reply(res,409,{error:'等待好友加入'});
   if(url.pathname==='/api/restart'){
    if(viewer!==0||core.phase()!==4)return reply(res,409,{error:'仅房主可在结算后重玩'});
