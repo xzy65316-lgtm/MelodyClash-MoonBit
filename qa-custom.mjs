@@ -58,7 +58,7 @@ for(let n=0;n<4;n++){
  assert.match($('reveal').textContent,/测试歌手A/);assert.equal($('answers').children.every(x=>x.disabled),true);$('next').click();
 }
 assert.equal($('result').hidden,false);assert.equal(core.song_winner(),0);assert.equal(core.song_done(0),2);assert.equal(core.song_done(1),2);assert.equal(created.length,revoked.length);
-$('again').click();assert.equal(core.song_score(0),0);$('exit').click();assert.equal($('setup').hidden,false);assert.equal(core.song_phase(),0);assert.equal(core.song_track_count(),4);
+$('again').click();assert.equal(core.song_score(0),0);assert.equal(core.song_current_player(),1);assert.match($('who').textContent,/乙/);$('exit').click();assert.equal($('setup').hidden,false);assert.equal(core.song_phase(),0);assert.equal(core.song_track_count(),4);
 $('editCat').value='改名专场';$('removeCat').click();assert.equal(core.song_category(1),'未分类');
 $('players').value='1';$('players').onchange();$('rounds').value='1';$('rounds').onchange();$('level').value='0';$('level').onchange();$('start').click();await $('ready').click();assert.equal(core.song_clip_ms(),12000);assert.equal($('answers').children.length,3);
 listeners.keydown({key:'1',preventDefault(){}});$('next').click();assert.equal(core.song_phase(),4);

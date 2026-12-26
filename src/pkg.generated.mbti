@@ -96,6 +96,8 @@ pub fn song_round() -> Int32
 
 pub fn song_score(Int32) -> Int32
 
+pub fn song_set_starter(Int32) -> Int32
+
 pub fn song_start(Int32, Int32, Int32, String, String, String, Int32) -> Int32
 
 pub fn song_submit(Int32, Int32, Int32) -> Int32

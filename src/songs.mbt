@@ -130,6 +130,7 @@ pub fn song_pool_count(artist : String, genre : String, category : String) -> In
 priv struct CustomGame {
   mut phase : Int
   mut players : Int
+  mut starter : Int
   mut turns : Int
   mut cursor : Int
   mut level : Int
@@ -142,7 +143,7 @@ priv struct CustomGame {
   mut done : Array[Int]
   mut last : Int
 }
-let sg : CustomGame = {phase:0, players:2, turns:0, cursor:0, level:0, clip_ms:12000,
+let sg : CustomGame = {phase:0, players:2, starter:0, turns:0, cursor:0, level:0, clip_ms:12000,
   limit_ms:20000, order:[], opts:[], score:[0,0], hits:[0,0], done:[0,0], last:0}
 
 fn shuffle_ids(input : Array[Int], seed : Int) -> Array[Int] {
@@ -179,7 +180,7 @@ pub fn song_start(players : Int, rounds : Int, level : Int, artist : String, gen
     r = rand_step(r)
     options.push(shuffle_ids(candidate, r))
   }
-  sg.phase = 1; sg.players = players; sg.turns = n; sg.cursor = 0; sg.level = level
+  sg.phase = 1; sg.players = players; sg.starter = 0; sg.turns = n; sg.cursor = 0; sg.level = level
   sg.clip_ms = if level == 0 {12000} else if level == 1 {7000} else {3000}
   sg.limit_ms = if level == 0 {20000} else if level == 1 {15000} else {10000}
   sg.order = selected; sg.opts = options; sg.score = [0,0]; sg.hits = [0,0]
@@ -194,7 +195,12 @@ pub fn song_cancel() -> Unit {
   sg.opts = []
 }
 pub fn song_phase() -> Int { sg.phase }
-pub fn song_current_player() -> Int { sg.cursor % sg.players }
+pub fn song_set_starter(player : Int) -> Int {
+  if sg.phase != 1 || sg.cursor != 0 || player < 0 || player >= sg.players {return -1}
+  sg.starter = player
+  0
+}
+pub fn song_current_player() -> Int { (sg.cursor + sg.starter) % sg.players }
 pub fn song_round() -> Int { sg.cursor / sg.players + 1 }
 pub fn song_turns() -> Int { sg.turns }
 pub fn song_players() -> Int { sg.players }
@@ -317,4 +323,20 @@ test "normalize whitespace, reject case-equivalent titles and oversized metadata
   assert_eq(song_artist(id), "Test Artist")
   assert_eq(song_add_track("same title", "其他", "其他", "新分组"), -1)
   assert_eq(song_add_track("   ", "其他", "其他", "新分组"), -1)
+}
+
+test "rematch may alternate starter before any question only" {
+  mock_catalog()
+  assert_eq(song_start(2,2,0,"","","",33),0)
+  assert_eq(song_set_starter(1),0)
+  for i=0;i<4;i=i+1 {
+    let p=(i+1)%2
+    assert_eq(song_current_player(),p)
+    assert_eq(song_ready(p),0)
+    assert_eq(song_set_starter(0),-1)
+    assert_eq(song_submit(p,-1,5000),0)
+    assert_eq(song_advance(),0)
+  }
+  assert_eq(song_done(0),2);assert_eq(song_done(1),2)
+  assert_eq(song_winner(),-1)
 }
