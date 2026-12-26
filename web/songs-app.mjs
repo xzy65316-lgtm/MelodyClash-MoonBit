@@ -16,11 +16,18 @@ function renderLibrary(){
  const list=ids(),cats=catList();
  $('trackCount').textContent=list.length+' 首';options('trackCategory',cats);options('editCat',cats);
  options('filterCat',cats,true);options('filterArtist',[...new Set(list.map(core.song_artist))].sort(),true);options('filterGenre',[...new Set(list.map(core.song_genre))].sort(),true);
- $('tracks').replaceChildren();
- for(const id of list){const r=text('div','','trackrow'),m=text('div','','trackmeta');m.append(text('b',core.song_title(id)),text('small',core.song_artist(id)+' · '+core.song_genre(id)+' · '+core.song_category(id)));
- const a=text('div','','mini-actions'),b=text('button','编辑','secondary'),d=text('button','删除','secondary');b.onclick=()=>edit(id);d.onclick=()=>{if(confirm('从当前歌单删除这首歌曲？不会修改原音频文件。')&&core.song_remove_track(id)===0){files.delete(id);if(editId===id)resetForm();renderLibrary();}};a.append(b,d);r.append(m,a);$('tracks').append(r);}
- if(!list.length)$('tracks').append(text('p','还没有歌曲。先添加至少三首授权音频，再创建游戏。','smallnote'));
+ renderTracks(list);
  updatePool();
+}
+function renderTracks(list=ids()){
+ const needle=$('catalogSearch').value.trim().toLowerCase();const order=$('catalogSort').value;
+ const shown=list.filter(id=>[core.song_title(id),core.song_artist(id),core.song_genre(id),core.song_category(id)].some(v=>v.toLowerCase().includes(needle)));
+ const getter={title:core.song_title,artist:core.song_artist,genre:core.song_genre}[order];if(getter)shown.sort((a,b)=>getter(a).localeCompare(getter(b),'zh-CN')||a-b);
+ const bytes=Array.from(files.values()).reduce((total,f)=>total+f.size,0);$('catalogSummary').textContent='显示 '+shown.length+' / '+list.length+' 首 · '+(bytes/1048576).toFixed(1)+' / 250 MB';
+ $('tracks').replaceChildren();
+ for(const id of shown){const r=text('div','','trackrow'),m=text('div','','trackmeta');m.append(text('b',core.song_title(id)),text('small',core.song_artist(id)+' · '+core.song_genre(id)+' · '+core.song_category(id)));
+ const a=text('div','','mini-actions'),b=text('button','编辑','secondary'),d=text('button','删除','secondary');b.onclick=()=>edit(id);d.onclick=()=>{if(confirm('从当前歌单删除这首歌曲？不会修改原音频文件。')&&core.song_remove_track(id)===0){files.delete(id);if(editId===id)resetForm();renderLibrary();}};a.append(b,d);r.append(m,a);$('tracks').append(r);}
+ if(!shown.length)$('tracks').append(text('p',list.length?'没有匹配的歌曲。请更换关键词。':'还没有歌曲。先添加至少三首授权音频，再创建游戏。','smallnote'));
 }
 function resetForm(){editId=-1;$('formTitle').textContent='添加歌曲';$('editHint').textContent='';for(const id of ['file','title','artist','genre'])$(id).value='';$('allow').checked=false;show('cancelEdit',false);$('saveTrack').textContent='保存歌曲';}
 function edit(id){editId=id;$('file').value='';$('title').value=core.song_title(id);$('artist').value=core.song_artist(id);$('genre').value=core.song_genre(id);$('trackCategory').value=core.song_category(id);$('formTitle').textContent='编辑歌曲';$('editHint').textContent='可只改元数据；选新音频可替换现有本地文件。';$('allow').checked=false;show('cancelEdit',true);$('saveTrack').textContent='保存修改';}
@@ -106,6 +113,7 @@ $('addCat').onclick=()=>{const r=core.song_add_category($('catName').value.trim(
 $('renameCat').onclick=()=>{const r=core.song_rename_category($('editCat').value,$('catNew').value.trim());$('catNotice').textContent=r===0?'类目已重命名。':'不能重命名未分类或使用现有名称。';if(r===0)renderLibrary();};
 $('removeCat').onclick=()=>{if(confirm('删除类目并将归属歌曲移到未分类？')){const r=core.song_remove_category($('editCat').value);$('catNotice').textContent=r===0?'类目已删除。':'不能删除未分类。';if(r===0)renderLibrary();}};
 for(const id of ['filterArtist','filterGenre','filterCat','players','rounds','level'])$(id).onchange=updatePool;
+$('catalogSearch').oninput=()=>renderTracks();$('catalogSort').onchange=()=>renderTracks();
 $('start').onclick=()=>start();$('ready').onclick=ready;$('next').onclick=()=>{if(core.song_advance()===0)render();};$('exit').onclick=()=>{if(confirm('退出本局？歌单会保留到当前页面关闭。'))home();};$('back').onclick=home;$('again').onclick=()=>start(true);
 document.addEventListener('keydown',e=>{if(core.song_phase()===2&&!$('game').hidden&&/^[1-4]$/.test(e.key)&&Number(e.key)<=core.song_option_count()){e.preventDefault();answer(Number(e.key)-1);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||$('game').hidden)return;if(starting){halt();$('audioNotice').textContent='返回页面后请重新点击播放。';$('ready').disabled=false;}else if(core.song_phase()===2)stopClip();});

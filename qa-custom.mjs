@@ -36,6 +36,7 @@ function add(i,artist='测试歌手A',genre='测试曲风'){
 $('title').value='占位';$('artist').value='测试';$('genre').value='测试';$('trackCategory').value='测试专场';$('file').files=[{name:'mock.wav',type:'audio/wav',size:1000}];$('allow').checked=false;$('saveTrack').click();assert.equal(core.song_track_count(),0);
 for(let i=0;i<5;i++)add(i,i<4?'测试歌手A':'测试歌手B');
 assert.equal(core.song_track_count(),5);add(0);assert.equal(core.song_track_count(),5);
+$('catalogSearch').value='测试歌手B';$('catalogSearch').oninput();assert.equal($('tracks').children.length,1);assert.match($('catalogSummary').textContent,/显示 1 \/ 5/);$('catalogSearch').value='不存在';$('catalogSearch').oninput();assert.match($('tracks').children[0].textContent,/没有匹配/);$('catalogSearch').value='';$('catalogSearch').oninput();$('catalogSort').value='artist';$('catalogSort').onchange();assert.equal($('tracks').children.length,5);$('catalogSort').value='added';$('catalogSort').onchange();
 const backup=JSON.stringify({schema:'melody-clash-local-catalog-v1',categories:['导入组'],tracks:[{title:'本地占位模板',artist:'虚构歌手',genre:'虚构曲风',category:'导入组',filename:'discard-me'}]});
 $('manifestFile').files=[{size:backup.length,text:async()=>backup}];await $('importManifest').click();assert.match($('manifestNotice').textContent,/读入 1/);assert.equal(core.song_track_count(),5);
 $('templates').children[0].children[1].children[0].click();assert.equal($('title').value,'本地占位模板');assert.equal($('trackCategory').value,'导入组');assert.equal(core.song_track_count(),5);assert.equal($('file').files.length,0);

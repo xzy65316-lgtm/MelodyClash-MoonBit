@@ -23,7 +23,7 @@
 <button class="cta" id="saveTrack" disabled>保存歌曲</button><button class="secondary" id="cancelEdit" hidden>取消编辑</button><p class="status" id="trackNotice" role="status"></p></div>
 <div class="inner"><h3>管理类目</h3><label class="field"><span>新类目名</span><input id="catName" maxlength="50" placeholder="如：好友聚会 / 专场A"></label><button class="secondary" id="addCat">新建类目</button>
 <label class="field"><span>选择已有类目</span><select id="editCat"></select></label><label class="field"><span>改为</span><input id="catNew" maxlength="50"></label><div class="mini-actions"><button class="secondary" id="renameCat">重命名</button><button class="secondary" id="removeCat">删除类目</button></div><p class="smallnote">删除类目后，归属歌曲自动移入“未分类”，不会删除音频。</p><p class="status" id="catNotice"></p></div></div>
-<div id="tracks" class="tracklist"></div>
+<div class="row"><label class="field"><span>在歌曲库查找（歌名 / 歌手 / 曲风 / 类目）</span><input id="catalogSearch" maxlength="100" placeholder="输入关键词，随时清空"></label><label class="field"><span>排序</span><select id="catalogSort"><option value="added">添加顺序</option><option value="title">歌名</option><option value="artist">歌手</option><option value="genre">曲风</option></select></label></div><p class="smallnote" id="catalogSummary"></p><div id="tracks" class="tracklist"></div>
 <details class="inner" style="margin-top:15px"><summary><b>歌单文字备份 / 恢复</b></summary><p class="smallnote">仅导出歌名、歌手、曲风、类目为本地 JSON；不含音乐、文件名、路径或比赛记录。导入后逐首重新绑定你的授权音频。</p><button id="exportManifest" class="secondary">导出文字歌单</button>
 <label class="field"><span>导入歌单 JSON（最多128 KB）</span><input id="manifestFile" type="file" accept=".json,application/json"></label><button id="importManifest" class="secondary">读取文字模板</button><p id="manifestNotice" class="status" role="status"></p><div id="templates" class="tracklist"></div></details></div>
 <div class="setupgrid"><div class="panel card"><h2>02 · 创建好友对决</h2>
@@ -58,11 +58,18 @@ function renderLibrary(){
  const list=ids(),cats=catList();
  $('trackCount').textContent=list.length+' 首';options('trackCategory',cats);options('editCat',cats);
  options('filterCat',cats,true);options('filterArtist',[...new Set(list.map(core.song_artist))].sort(),true);options('filterGenre',[...new Set(list.map(core.song_genre))].sort(),true);
- $('tracks').replaceChildren();
- for(const id of list){const r=text('div','','trackrow'),m=text('div','','trackmeta');m.append(text('b',core.song_title(id)),text('small',core.song_artist(id)+' · '+core.song_genre(id)+' · '+core.song_category(id)));
- const a=text('div','','mini-actions'),b=text('button','编辑','secondary'),d=text('button','删除','secondary');b.onclick=()=>edit(id);d.onclick=()=>{if(confirm('从当前歌单删除这首歌曲？不会修改原音频文件。')&&core.song_remove_track(id)===0){files.delete(id);if(editId===id)resetForm();renderLibrary();}};a.append(b,d);r.append(m,a);$('tracks').append(r);}
- if(!list.length)$('tracks').append(text('p','还没有歌曲。先添加至少三首授权音频，再创建游戏。','smallnote'));
+ renderTracks(list);
  updatePool();
+}
+function renderTracks(list=ids()){
+ const needle=$('catalogSearch').value.trim().toLowerCase();const order=$('catalogSort').value;
+ const shown=list.filter(id=>[core.song_title(id),core.song_artist(id),core.song_genre(id),core.song_category(id)].some(v=>v.toLowerCase().includes(needle)));
+ const getter={title:core.song_title,artist:core.song_artist,genre:core.song_genre}[order];if(getter)shown.sort((a,b)=>getter(a).localeCompare(getter(b),'zh-CN')||a-b);
+ const bytes=Array.from(files.values()).reduce((total,f)=>total+f.size,0);$('catalogSummary').textContent='显示 '+shown.length+' / '+list.length+' 首 · '+(bytes/1048576).toFixed(1)+' / 250 MB';
+ $('tracks').replaceChildren();
+ for(const id of shown){const r=text('div','','trackrow'),m=text('div','','trackmeta');m.append(text('b',core.song_title(id)),text('small',core.song_artist(id)+' · '+core.song_genre(id)+' · '+core.song_category(id)));
+ const a=text('div','','mini-actions'),b=text('button','编辑','secondary'),d=text('button','删除','secondary');b.onclick=()=>edit(id);d.onclick=()=>{if(confirm('从当前歌单删除这首歌曲？不会修改原音频文件。')&&core.song_remove_track(id)===0){files.delete(id);if(editId===id)resetForm();renderLibrary();}};a.append(b,d);r.append(m,a);$('tracks').append(r);}
+ if(!shown.length)$('tracks').append(text('p',list.length?'没有匹配的歌曲。请更换关键词。':'还没有歌曲。先添加至少三首授权音频，再创建游戏。','smallnote'));
 }
 function resetForm(){editId=-1;$('formTitle').textContent='添加歌曲';$('editHint').textContent='';for(const id of ['file','title','artist','genre'])$(id).value='';$('allow').checked=false;show('cancelEdit',false);$('saveTrack').textContent='保存歌曲';}
 function edit(id){editId=id;$('file').value='';$('title').value=core.song_title(id);$('artist').value=core.song_artist(id);$('genre').value=core.song_genre(id);$('trackCategory').value=core.song_category(id);$('formTitle').textContent='编辑歌曲';$('editHint').textContent='可只改元数据；选新音频可替换现有本地文件。';$('allow').checked=false;show('cancelEdit',true);$('saveTrack').textContent='保存修改';}
@@ -148,6 +155,7 @@ $('addCat').onclick=()=>{const r=core.song_add_category($('catName').value.trim(
 $('renameCat').onclick=()=>{const r=core.song_rename_category($('editCat').value,$('catNew').value.trim());$('catNotice').textContent=r===0?'类目已重命名。':'不能重命名未分类或使用现有名称。';if(r===0)renderLibrary();};
 $('removeCat').onclick=()=>{if(confirm('删除类目并将归属歌曲移到未分类？')){const r=core.song_remove_category($('editCat').value);$('catNotice').textContent=r===0?'类目已删除。':'不能删除未分类。';if(r===0)renderLibrary();}};
 for(const id of ['filterArtist','filterGenre','filterCat','players','rounds','level'])$(id).onchange=updatePool;
+$('catalogSearch').oninput=()=>renderTracks();$('catalogSort').onchange=()=>renderTracks();
 $('start').onclick=()=>start();$('ready').onclick=ready;$('next').onclick=()=>{if(core.song_advance()===0)render();};$('exit').onclick=()=>{if(confirm('退出本局？歌单会保留到当前页面关闭。'))home();};$('back').onclick=home;$('again').onclick=()=>start(true);
 document.addEventListener('keydown',e=>{if(core.song_phase()===2&&!$('game').hidden&&/^[1-4]$/.test(e.key)&&Number(e.key)<=core.song_option_count()){e.preventDefault();answer(Number(e.key)-1);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||$('game').hidden)return;if(starting){halt();$('audioNotice').textContent='返回页面后请重新点击播放。';$('ready').disabled=false;}else if(core.song_phase()===2)stopClip();});
