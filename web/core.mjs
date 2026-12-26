@@ -1530,17 +1530,7 @@ function _M0FP214melody_2dclash4duel6submit(player, choice, elapsed) {
     return -1;
   }
   const hit = elapsed < _M0FP214melody_2dclash4duel4game.ms && (choice >= 0 && choice === _M0FP214melody_2dclash4duel13answer__index());
-  let points;
-  if (hit) {
-    const _tmp = Math.imul(_M0FP214melody_2dclash4duel4game.ms - elapsed | 0, 50) | 0;
-    const _tmp$2 = _M0FP214melody_2dclash4duel4game.ms;
-    if (_tmp$2 === 0) {
-      $panic();
-    }
-    points = 100 + (_tmp / _tmp$2 | 0) | 0;
-  } else {
-    points = 0;
-  }
+  const points = hit ? 100 : 0;
   if (hit) {
     _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel4game.corrects, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, player) + 1 | 0);
   }
@@ -1577,7 +1567,7 @@ function _M0FP214melody_2dclash4duel6winner() {
   if (_M0FP214melody_2dclash4duel4game.players === 1) {
     return 0;
   }
-  return _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, 0) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, 1) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, 0) ? 1 : -1;
+  return _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 0) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 1) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 0) ? 1 : -1;
 }
 export { _M0FP214melody_2dclash4duel21song__category__count as song_category_count, _M0FP214melody_2dclash4duel18song__category__at as song_category_at, _M0FP214melody_2dclash4duel19song__add__category as song_add_category, _M0FP214melody_2dclash4duel22song__rename__category as song_rename_category, _M0FP214melody_2dclash4duel22song__remove__category as song_remove_category, _M0FP214melody_2dclash4duel16song__add__track as song_add_track, _M0FP214melody_2dclash4duel17song__edit__track as song_edit_track, _M0FP214melody_2dclash4duel19song__remove__track as song_remove_track, _M0FP214melody_2dclash4duel18song__track__count as song_track_count, _M0FP214melody_2dclash4duel12song__id__at as song_id_at, _M0FP214melody_2dclash4duel11song__title as song_title, _M0FP214melody_2dclash4duel12song__artist as song_artist, _M0FP214melody_2dclash4duel11song__genre as song_genre, _M0FP214melody_2dclash4duel14song__category as song_category, _M0FP214melody_2dclash4duel17song__pool__count as song_pool_count, _M0FP214melody_2dclash4duel11song__start as song_start, _M0FP214melody_2dclash4duel12song__cancel as song_cancel, _M0FP214melody_2dclash4duel11song__phase as song_phase, _M0FP214melody_2dclash4duel18song__set__starter as song_set_starter, _M0FP214melody_2dclash4duel21song__current__player as song_current_player, _M0FP214melody_2dclash4duel11song__round as song_round, _M0FP214melody_2dclash4duel11song__turns as song_turns, _M0FP214melody_2dclash4duel13song__players as song_players, _M0FP214melody_2dclash4duel14song__clip__ms as song_clip_ms, _M0FP214melody_2dclash4duel15song__limit__ms as song_limit_ms, _M0FP214melody_2dclash4duel17song__current__id as song_current_id, _M0FP214melody_2dclash4duel19song__option__count as song_option_count, _M0FP214melody_2dclash4duel19song__option__title as song_option_title, _M0FP214melody_2dclash4duel12song__reveal as song_reveal, _M0FP214melody_2dclash4duel11song__ready as song_ready, _M0FP214melody_2dclash4duel12song__submit as song_submit, _M0FP214melody_2dclash4duel13song__advance as song_advance, _M0FP214melody_2dclash4duel11song__score as song_score, _M0FP214melody_2dclash4duel10song__hits as song_hits, _M0FP214melody_2dclash4duel10song__done as song_done, _M0FP214melody_2dclash4duel12song__winner as song_winner, _M0FP214melody_2dclash4duel10bank__size as bank_size, _M0FP214melody_2dclash4duel12start__match as start_match, _M0FP214melody_2dclash4duel5phase as phase, _M0FP214melody_2dclash4duel15current__player as current_player, _M0FP214melody_2dclash4duel14current__round as current_round, _M0FP214melody_2dclash4duel12total__turns as total_turns, _M0FP214melody_2dclash4duel13player__count as player_count, _M0FP214melody_2dclash4duel12duration__ms as duration_ms, _M0FP214melody_2dclash4duel12question__id as question_id, _M0FP214melody_2dclash4duel14question__text as question_text, _M0FP214melody_2dclash4duel18question__category as question_category, _M0FP214melody_2dclash4duel12choice__text as choice_text, _M0FP214melody_2dclash4duel15correct__choice as correct_choice, _M0FP214melody_2dclash4duel11explanation as explanation, _M0FP214melody_2dclash4duel5ready as ready, _M0FP214melody_2dclash4duel6submit as submit, _M0FP214melody_2dclash4duel7advance as advance, _M0FP214melody_2dclash4duel5score as score, _M0FP214melody_2dclash4duel14correct__count as correct_count, _M0FP214melody_2dclash4duel11done__count as done_count, _M0FP214melody_2dclash4duel12last__points as last_points, _M0FP214melody_2dclash4duel6winner as winner }
 //# sourceMappingURL=duel.js.map

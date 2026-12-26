@@ -18,7 +18,9 @@ All changes below are AI-assisted engineering work on the independent candidate,
 The CI pipeline now also runs the independent manifest test and checks the actual built HTML for exact embedded modules, offline security policies and absence of packaged audio or external assets.
 
 ## Verification boundaries
-- Official MoonBit compiler installed in the independent cloud workspace; actual check, build and test run (10/10 expected). Offline DOM and player File/Audio mocks run the actual compiled logic.
+- Official MoonBit compiler installed in the independent cloud workspace; actual check, build and test run (11/11 passed). Offline DOM and player File/Audio mocks run the actual compiled logic.
 - LAN networking exercised through real local HTTP with two independent browser-shaped VM clients.
 - Actual desktop/mobile browser and real user audio remain untested in this iteration. Official Playwright Chromium download was denied with HTTP 403; no attempt was made to evade access restrictions.
 - User audio is neither bundled nor published. No protected song files were fetched or reproduced.
+
+- LAN text duel now follows the same correct-answer-count victory rule as song mode. Four late correct answers beat three fast correct answers; equal correct counts tie. Tests cover both outcomes in MoonBit and winner/score consistency in the actual HTTP room. Legacy standalone text-mode.html remains explicitly labeled as historical.

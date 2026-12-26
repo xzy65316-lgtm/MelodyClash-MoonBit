@@ -108,7 +108,7 @@ pub fn submit(player : Int, choice : Int, elapsed : Int) -> Int {
     return -1
   }
   let hit = elapsed < game.ms && choice >= 0 && choice == answer_index()
-  let points = if hit { 100 + (game.ms - elapsed) * 50 / game.ms } else { 0 }
+  let points = if hit { 100 } else { 0 }
   if hit { game.corrects[player] = game.corrects[player] + 1 }
   game.scores[player] = game.scores[player] + points
   game.done[player] = game.done[player] + 1
@@ -132,8 +132,8 @@ pub fn last_points() -> Int { game.last_points }
 pub fn winner() -> Int {
   if game.phase != 4 { return -2 }
   if game.players == 1 { return 0 }
-  if game.scores[0] > game.scores[1] { 0 }
-  else if game.scores[1] > game.scores[0] { 1 }
+  if game.corrects[0] > game.corrects[1] { 0 }
+  else if game.corrects[1] > game.corrects[0] { 1 }
   else { -1 }
 }
 
@@ -161,13 +161,13 @@ test "friend battle fairness, unique questions, turn and duplicate lock" {
     assert_eq(correct_choice(), -1)
     let ans = answer_index()
     let actual = if p == 0 { ans } else { (ans + 1) % 4 }
-    assert_eq(submit(p, actual, 2000), if p == 0 { 140 } else { 0 })
+    assert_eq(submit(p, actual, 2000), if p == 0 { 100 } else { 0 })
     assert_eq(submit(p, actual, 0), -1)
     assert_eq(correct_choice(), ans)
     assert_eq(advance(), 0)
   }
   assert_eq(winner(), 0)
-  assert_eq(score(0), 1120)
+  assert_eq(score(0), 800)
   assert_eq(score(1), 0)
   assert_eq(done_count(0), 8)
   assert_eq(done_count(1), 8)
@@ -189,10 +189,36 @@ test "timeout, invalid elapsed, equal result" {
 test "single player, reset, max score" {
   assert_eq(start_match(1, 1, 0, 10000, -100), 0)
   assert_eq(ready(0), 0)
-  assert_eq(submit(0, answer_index(), 0), 150)
+  assert_eq(submit(0, answer_index(), 0), 100)
   assert_eq(advance(), 0)
   assert_eq(winner(), 0)
   assert_eq(start_match(1, 1, 2, 10000, 10), 0)
   assert_eq(score(0), 0)
   assert_eq(done_count(0), 0)
+}
+
+test "text duel counts correct answers independently of speed" {
+  assert_eq(start_match(2, 5, -1, 15000, 133), 0)
+  for i = 0; i < 10; i = i + 1 {
+    let p = i % 2
+    let round = i / 2
+    assert_eq(ready(p), 0)
+    let hit = if p == 0 { round < 4 } else { round < 3 }
+    let ans = answer_index()
+    assert_eq(submit(p, if hit { ans } else { (ans + 1) % 4 }, if p == 0 { 14999 } else { 0 }), if hit { 100 } else { 0 })
+    assert_eq(advance(), 0)
+  }
+  assert_eq(correct_count(0), 4)
+  assert_eq(correct_count(1), 3)
+  assert_eq(score(0), 400)
+  assert_eq(score(1), 300)
+  assert_eq(winner(), 0)
+  assert_eq(start_match(2, 1, -1, 15000, 7), 0)
+  assert_eq(ready(0), 0)
+  assert_eq(submit(0, answer_index(), 14999), 100)
+  assert_eq(advance(), 0)
+  assert_eq(ready(1), 0)
+  assert_eq(submit(1, answer_index(), 0), 100)
+  assert_eq(advance(), 0)
+  assert_eq(winner(), -1)
 }

@@ -8,7 +8,7 @@
 <main><header><small>MELODY CLASH / MOONBIT LAN</small><h1>好友联机知识赛</h1><p>同一 Wi-Fi 下两台设备，轮流答题。无需云服务。</p></header>
 <section id="join"><h2>加入同一间房</h2><label>房间 PIN<input id="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="房主终端显示的 6 位数"></label><label>昵称<input id="name" maxlength="16" placeholder="玩家昵称" autocomplete="off"></label><button id="joinBtn">加入房间</button><details><summary>已有玩家？恢复连接</summary><label>恢复码<input id="restore" autocomplete="off" placeholder="原设备显示的恢复码"></label><button id="restoreBtn">恢复原座位</button></details><p class="muted">请让好友打开相同的房主局域网地址。仅在可信网络使用。</p></section>
 <section id="play" hidden><div id="score" class="score"></div><p id="message" role="status"></p><h2 id="prompt"></h2><article id="choices"></article><p id="reason"></p><button id="action" hidden></button><button id="closeRoom" hidden>结束房间，换一组好友</button><details><summary>连接恢复码（勿分享给对手）</summary><p class="muted">刷新时自动恢复原座位。如果换设备，请在恢复连接里输入此码。</p><div id="recovery"></div></details></section>
-<p id="error" role="status"></p><footer class="muted">MoonBit 比赛状态与积分 · 原创文字题库 · 单房间局域网 · 不播放音乐</footer></main>
+<p id="error" role="status"></p><footer class="muted">答对更多获胜，同数平局 · MoonBit 比赛状态与积分 · 原创文字题库 · 单房间局域网 · 不播放音乐</footer></main>
 <script>
 const $=x=>document.getElementById(x);const key='mc-lan-token-v1';let token='',state=null,signature='',busy=false;
 try{token=sessionStorage.getItem(key)||''}catch{}
@@ -19,7 +19,7 @@ async function call(path,extra={}){
 function store(t){token=t;try{if(t)sessionStorage.setItem(key,t);else sessionStorage.removeItem(key)}catch{}}
 function render(s){
  state=s;$('join').hidden=true;$('play').hidden=false;$('error').textContent='';$('recovery').textContent=token;
- $('score').replaceChildren(...s.names.map((n,i)=>{const e=document.createElement('span');e.textContent=n+' · '+s.scores[i]+'分 · '+s.done[i]+'/'+s.rounds+'题';if(i===s.turn)e.className='current';return e;}));
+ $('score').replaceChildren(...s.names.map((n,i)=>{const e=document.createElement('span');e.textContent=n+' · '+s.counts[i]+'题正确 · '+s.scores[i]+'分 · '+s.done[i]+'/'+s.rounds+'题';if(i===s.turn)e.className='current';return e;}));
  const mine=s.you===s.turn;
  const messages=['等待好友加入…',mine?'轮到你，准备好再开始':'等待 '+(s.names[s.turn]||'好友')+' 准备',mine?'答题剩余 '+Math.ceil(s.remaining/1000)+' 秒':'好友答题中…','本题已结算 · '+s.points+' 分',s.winner===-1?'平局！':(s.names[s.winner]||'')+' 获胜！'];
  $('message').textContent='第 '+s.round+' / '+s.rounds+' 轮 · '+messages[s.phase];

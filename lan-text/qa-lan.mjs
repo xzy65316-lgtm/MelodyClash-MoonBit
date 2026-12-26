@@ -44,7 +44,7 @@ try {
   await request('answer',{token:p===0?ta:tb,choice:1},409);
   await current.el('action').onclick();
  }
- await a.poll();await b.poll();let end=await request('state',{token:tb});assert.deepEqual(end.done,[5,5]);assert.ok([-1,0,1].includes(end.winner));assert.match(b.el('message').textContent,/获胜|平局/);
+ await a.poll();await b.poll();let end=await request('state',{token:tb});assert.deepEqual(end.done,[5,5]);assert.deepEqual(end.scores,end.counts.map(x=>x*100));assert.equal(end.winner,end.counts[0]===end.counts[1]?-1:end.counts[0]>end.counts[1]?0:1);assert.match(b.el('score').children[0].textContent,/题正确/);assert.match(b.el('message').textContent,/获胜|平局/);
  await request('restart',{token:tb},409);await a.el('action').onclick();assert.equal((await request('state',{token:tb})).phase,1);
  await request('close',{token:tb},403);
  const nextPin=new Promise((resolve,reject)=>{child.stdout.on('data',chunk=>{const m=String(chunk).match(/New room PIN: (\d{6})/);if(m)resolve(m[1]);});setTimeout(()=>reject(new Error('new PIN missing')),3000).unref()});
