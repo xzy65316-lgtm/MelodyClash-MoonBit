@@ -31,15 +31,17 @@ pub fn song_category_at(i : Int) -> String {
   if i < 0 || i >= catalog.categories.length() { "" } else { catalog.categories[i] }
 }
 pub fn song_add_category(name : String) -> Int {
+  let name = tidy(name)
   if sg.phase > 0 && sg.phase < 4 { return -3 }
-  if name == "" || find_category(name) >= 0 || catalog.categories.length() >= 50 { return -1 }
+  if !valid_label(name, 50) || find_category(name) >= 0 || catalog.categories.length() >= 50 { return -1 }
   catalog.categories.push(name)
   0
 }
 pub fn song_rename_category(old : String, name : String) -> Int {
+  let name = tidy(name)
   if sg.phase > 0 && sg.phase < 4 { return -3 }
   let i = find_category(old)
-  if i <= 0 || name == "" || find_category(name) >= 0 { return -1 }
+  if i <= 0 || !valid_label(name, 50) || find_category(name) >= 0 { return -1 }
   catalog.categories[i] = name
   for j = 0; j < catalog.tracks.length(); j = j + 1 {
     if catalog.tracks[j].category == old { catalog.tracks[j].category = name }
@@ -60,17 +62,24 @@ pub fn song_remove_category(name : String) -> Int {
   }
   0
 }
+fn tidy(s : String) -> String { s.trim_space().to_string() }
+fn title_key(s : String) -> String { tidy(s).to_lower() }
+fn valid_label(s : String, max : Int) -> Bool { s != "" && s.length() <= max }
 fn title_available(title : String, ignore : Int) -> Bool {
   for i = 0; i < catalog.tracks.length(); i = i + 1 {
     let t = catalog.tracks[i]
-    if t.id != ignore && t.title == title { return false }
+    if t.id != ignore && title_key(t.title) == title_key(title) { return false }
   }
   true
 }
 fn valid_metadata(title : String, artist : String, genre : String, category : String, ignore : Int) -> Bool {
-  title != "" && artist != "" && genre != "" && find_category(category) >= 0 && title_available(title, ignore)
+  valid_label(title, 80) && valid_label(artist, 80) && valid_label(genre, 50) && find_category(category) >= 0 && title_available(title, ignore)
 }
 pub fn song_add_track(title : String, artist : String, genre : String, category : String) -> Int {
+  let title = tidy(title)
+  let artist = tidy(artist)
+  let genre = tidy(genre)
+  let category = tidy(category)
   if sg.phase > 0 && sg.phase < 4 { return -3 }
   if catalog.tracks.length() >= 200 || !valid_metadata(title, artist, genre, category, -1) { return -1 }
   let id = catalog.next_id
@@ -79,6 +88,10 @@ pub fn song_add_track(title : String, artist : String, genre : String, category 
   id
 }
 pub fn song_edit_track(id : Int, title : String, artist : String, genre : String, category : String) -> Int {
+  let title = tidy(title)
+  let artist = tidy(artist)
+  let genre = tidy(genre)
+  let category = tidy(category)
   if sg.phase > 0 && sg.phase < 4 { return -3 }
   let i = find_track(id)
   if i < 0 || !valid_metadata(title, artist, genre, category, id) { return -1 }
@@ -293,4 +306,15 @@ test "catalog locked during match and cancel restores editing" {
   assert_eq(song_phase(), 0)
   assert_eq(song_remove_track(1), 0)
   assert_eq(song_remove_category("专场"), 0)
+}
+
+test "normalize whitespace, reject case-equivalent titles and oversized metadata" {
+  mock_catalog()
+  assert_eq(song_add_category("  新分组  "), 0)
+  assert_eq(song_add_category("新分组"), -1)
+  let id = song_add_track("  Same Title  ", " Test Artist ", " Test Genre ", " 新分组 ")
+  assert_eq(song_title(id), "Same Title")
+  assert_eq(song_artist(id), "Test Artist")
+  assert_eq(song_add_track("same title", "其他", "其他", "新分组"), -1)
+  assert_eq(song_add_track("   ", "其他", "其他", "新分组"), -1)
 }
