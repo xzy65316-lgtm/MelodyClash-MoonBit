@@ -1,9 +1,9 @@
-function _M0TP214melody_2dclash4duel7Catalog(param0, param1, param2) {
+function _M0TP215xzy65316_2dlgtm4duel7Catalog(param0, param1, param2) {
   this.next_id = param0;
   this.tracks = param1;
   this.categories = param2;
 }
-function _M0TPB5ArrayGRP214melody_2dclash4duel5TrackE(param0, param1) {
+function _M0TPB5ArrayGRP215xzy65316_2dlgtm4duel5TrackE(param0, param1) {
   this.buf = param0;
   this.len = param1;
 }
@@ -11,7 +11,7 @@ function _M0TPB5ArrayGsE(param0, param1) {
   this.buf = param0;
   this.len = param1;
 }
-function _M0TP214melody_2dclash4duel10CustomGame(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13) {
+function _M0TP215xzy65316_2dlgtm4duel10CustomGame(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13) {
   this.phase = param0;
   this.players = param1;
   this.starter = param2;
@@ -35,7 +35,7 @@ function _M0TPB5ArrayGRPB5ArrayGiEE(param0, param1) {
   this.buf = param0;
   this.len = param1;
 }
-function _M0TP214melody_2dclash4duel5Match(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10) {
+function _M0TP215xzy65316_2dlgtm4duel5Match(param0, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10) {
   this.phase = param0;
   this.players = param1;
   this.turns = param2;
@@ -48,11 +48,11 @@ function _M0TP214melody_2dclash4duel5Match(param0, param1, param2, param3, param
   this.done = param9;
   this.last_points = param10;
 }
-function _M0TPB5ArrayGRP214melody_2dclash4duel8QuestionE(param0, param1) {
+function _M0TPB5ArrayGRP215xzy65316_2dlgtm4duel8QuestionE(param0, param1) {
   this.buf = param0;
   this.len = param1;
 }
-function _M0TP214melody_2dclash4duel8Question(param0, param1, param2, param3, param4) {
+function _M0TP215xzy65316_2dlgtm4duel8Question(param0, param1, param2, param3, param4) {
   this.cat = param0;
   this.prompt = param1;
   this.choices = param2;
@@ -77,7 +77,7 @@ function _M0TPB13StringBuilder(param0) {
 var _M0FPB19int__to__string__js = (x, radix) => {
   return x.toString(radix);
 };
-function _M0TP214melody_2dclash4duel5Track(param0, param1, param2, param3, param4) {
+function _M0TP215xzy65316_2dlgtm4duel5Track(param0, param1, param2, param3, param4) {
   this.id = param0;
   this.title = param1;
   this.artist = param2;
@@ -88,12 +88,12 @@ function _M0TPB8MutLocalGiE(param0) {
   this.val = param0;
 }
 var _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger = { method_0: _M0IPB13StringBuilderPB6Logger13write__string, method_1: _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE, method_2: _M0IPB13StringBuilderPB6Logger11write__view, method_3: _M0IPB13StringBuilderPB6Logger11write__char, method_4: _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE, method_5: _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE };
-var _M0FP214melody_2dclash4duel7catalog = new _M0TP214melody_2dclash4duel7Catalog(1, new _M0TPB5ArrayGRP214melody_2dclash4duel5TrackE([], 0), new _M0TPB5ArrayGsE(["未分类"], 1));
-var _M0FP214melody_2dclash4duel2sg = new _M0TP214melody_2dclash4duel10CustomGame(0, 2, 0, 0, 0, 0, 12000, 20000, new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGRPB5ArrayGiEE([], 0), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), 0);
-var _M0FP214melody_2dclash4duel4game = new _M0TP214melody_2dclash4duel5Match(0, 2, 0, 0, 15000, new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), 0);
-var _M0FP214melody_2dclash4duel4bank = new _M0TPB5ArrayGRP214melody_2dclash4duel8QuestionE([new _M0TP214melody_2dclash4duel8Question(0, "钢琴上相邻两个键（不跳过任何键）通常相差什么？", new _M0TPB5ArrayGsE(["半音", "全音", "三度", "八度"], 4), 0, "相邻键的音高距离是一个半音；两个连续半音构成一个全音。"), new _M0TP214melody_2dclash4duel8Question(0, "在 4/4 拍的常见记法中，一个小节有几拍？", new _M0TPB5ArrayGsE(["两拍", "三拍", "四拍", "六拍"], 4), 2, "上方数字表示每小节的拍数，下方数字 4 表示四分音符为一拍。"), new _M0TP214melody_2dclash4duel8Question(0, "若四分音符是一拍，通常二分音符占几拍？", new _M0TPB5ArrayGsE(["半拍", "一拍", "两拍", "四拍"], 4), 2, "二分音符的时值是四分音符的两倍。"), new _M0TP214melody_2dclash4duel8Question(0, "下列哪个词最直接表示音乐的快慢？", new _M0TPB5ArrayGsE(["音色", "速度", "调号", "音域"], 4), 1, "速度决定拍子的快慢，通常可用 BPM 表示。"), new _M0TP214melody_2dclash4duel8Question(0, "从一个 C 音到下一个更高的 C 音，是哪个音程？", new _M0TPB5ArrayGsE(["二度", "三度", "五度", "八度"], 4), 3, "相邻同名音之间的距离是八度。"), new _M0TP214melody_2dclash4duel8Question(0, "乐谱上的 p 通常提示演奏者怎样演奏？", new _M0TPB5ArrayGsE(["较轻", "较响", "越来越快", "完全停下"], 4), 0, "p 是 piano 的缩写，通常表示较轻的力度。"), new _M0TP214melody_2dclash4duel8Question(0, "乐谱上的 f 通常表示什么？", new _M0TPB5ArrayGsE(["渐慢", "较响", "休止", "反复一次"], 4), 1, "f 是 forte 的缩写，通常表示较响的力度。"), new _M0TP214melody_2dclash4duel8Question(0, "用来记录音乐中静默时长的记号叫什么？", new _M0TPB5ArrayGsE(["调号", "休止符", "连音线", "拍号"], 4), 1, "休止符表示在规定时值内不发音。"), new _M0TP214melody_2dclash4duel8Question(0, "常见五线谱由几条平行横线构成？", new _M0TPB5ArrayGsE(["四条", "五条", "六条", "七条"], 4), 1, "五线谱包括五条线和四个线间，用于定位音高。"), new _M0TP214melody_2dclash4duel8Question(0, "渐强常用哪个音乐术语表示？", new _M0TPB5ArrayGsE(["Crescendo", "Adagio", "Staccato", "Da capo"], 4), 0, "Crescendo 意为逐渐增强力度。"), new _M0TP214melody_2dclash4duel8Question(0, "下列哪一项是节拍器的主要用途？", new _M0TPB5ArrayGsE(["判断乐器材质", "提供稳定的拍点", "修改歌词", "自动选择调性"], 4), 1, "节拍器帮助演奏者建立和保持稳定节拍。"), new _M0TP214melody_2dclash4duel8Question(0, "升号通常使一个音如何变化？", new _M0TPB5ArrayGsE(["降低半音", "升高全音", "升高半音", "保持音高不变"], 4), 2, "升号通常使其作用的音升高半音。"), new _M0TP214melody_2dclash4duel8Question(0, "降号通常使一个音如何变化？", new _M0TPB5ArrayGsE(["升高半音", "降低半音", "降低一个八度", "保持音高不变"], 4), 1, "降号通常使其作用的音降低半音。"), new _M0TP214melody_2dclash4duel8Question(0, "当音乐标记 legato 时，常见要求是什么？", new _M0TPB5ArrayGsE(["各音连贯", "各音断开", "极快速度", "完全无声"], 4), 0, "Legato 意为连奏，强调音与音之间的连贯。"), new _M0TP214melody_2dclash4duel8Question(0, "常见的 A4 标准音高通常是多少赫兹？", new _M0TPB5ArrayGsE(["220", "330", "440", "880"], 4), 2, "现代常用标准音 A4 多取 440 Hz，具体演奏标准可能有所不同。"), new _M0TP214melody_2dclash4duel8Question(0, "在相同条件下，音的频率越高，通常听感怎样？", new _M0TPB5ArrayGsE(["音高越低", "声音一定越响", "音高越高", "时值一定越长"], 4), 2, "频率与音高密切相关；响度与持续时间是不同属性。"), new _M0TP214melody_2dclash4duel8Question(1, "哪件乐器通常通过弓摩擦琴弦发声？", new _M0TPB5ArrayGsE(["小提琴", "长笛", "小号", "木鱼"], 4), 0, "小提琴是常见弓弦乐器，也可以拨弦发音。"), new _M0TP214melody_2dclash4duel8Question(1, "长笛在交响乐队中通常属于哪个乐器组？", new _M0TPB5ArrayGsE(["弦乐组", "铜管组", "木管组", "打击乐组"], 4), 2, "长笛虽然多用金属制作，但按发音结构与演奏方式归入木管。"), new _M0TP214melody_2dclash4duel8Question(1, "小号主要通过什么方式激发振动？", new _M0TPB5ArrayGsE(["敲击琴键", "吹奏并振动双唇", "摩擦琴弦", "拉动手风箱"], 4), 1, "小号属于铜管乐器，演奏者通过双唇振动产生音，再由管体共鸣。"), new _M0TP214melody_2dclash4duel8Question(1, "现代标准钢琴一般有多少个琴键？", new _M0TPB5ArrayGsE(["61", "76", "88", "96"], 4), 2, "现代标准钢琴通常有 88 键；其他键数的乐器也存在。"), new _M0TP214melody_2dclash4duel8Question(1, "古筝属于哪一类中国传统乐器？", new _M0TPB5ArrayGsE(["拨弦乐器", "双簧管乐器", "膜鸣打击乐器", "铜管乐器"], 4), 0, "古筝以拨动琴弦发声，筝码可用于调节琴弦的有效长度和音高。"), new _M0TP214melody_2dclash4duel8Question(1, "二胡通常有几根弦？", new _M0TPB5ArrayGsE(["一根", "两根", "四根", "六根"], 4), 1, "二胡的常规结构有两根弦，弓毛通常夹在两弦之间。"), new _M0TP214melody_2dclash4duel8Question(1, "标准的常见六弦吉他有几根弦？", new _M0TPB5ArrayGsE(["四根", "五根", "六根", "八根"], 4), 2, "常见标准吉他有六根弦；也有其他弦数的变体。"), new _M0TP214melody_2dclash4duel8Question(1, "木琴发声主要依靠什么？", new _M0TPB5ArrayGsE(["木质音板被敲击", "管内空气被吹动", "弓弦摩擦", "电子振荡器"], 4), 0, "木琴的主要发音部件是按不同音高排列的木质音板。"), new _M0TP214melody_2dclash4duel8Question(1, "管风琴的典型传统发声机制是什么？", new _M0TPB5ArrayGsE(["琴槌击弦", "拨动金属片", "风通过不同音管", "两片铜碟碰撞"], 4), 2, "传统管风琴用送入音管的气流发声。"), new _M0TP214melody_2dclash4duel8Question(1, "在常见的四件西洋弓弦乐器中，哪个音域最低？", new _M0TPB5ArrayGsE(["小提琴", "中提琴", "大提琴", "低音提琴"], 4), 3, "低音提琴一般承担更低的音域，是乐队的重要低音基础。"), new _M0TP214melody_2dclash4duel8Question(1, "手风琴的风箱有什么关键作用？", new _M0TPB5ArrayGsE(["给簧片供给气流", "给琴弦增加张力", "直接敲击音板", "稳定电源电压"], 4), 0, "风箱使空气通过簧片，推动簧片振动发声。"), new _M0TP214melody_2dclash4duel8Question(1, "双簧管的发声关键部件是什么？", new _M0TPB5ArrayGsE(["琴弓", "双簧片", "金属音板", "磁性拾音器"], 4), 1, "双簧管通过两片簧片相互振动来激发管内空气。"), new _M0TP214melody_2dclash4duel8Question(1, "下列哪种乐器常用踏板调节鼓膜张力来改变音高？", new _M0TPB5ArrayGsE(["三角铁", "定音鼓", "响板", "铃鼓"], 4), 1, "现代定音鼓通常配有踏板调音机构，用于改变鼓膜张力。"), new _M0TP214melody_2dclash4duel8Question(1, "唢呐在常见分类中属于什么乐器？", new _M0TPB5ArrayGsE(["吹奏乐器", "拨弦乐器", "键盘乐器", "拉弦乐器"], 4), 0, "唢呐是具有双簧发音结构的传统吹奏乐器。"), new _M0TP214melody_2dclash4duel8Question(1, "下列哪种乐器以一系列长短不同的金属管，通过敲击发声？", new _M0TPB5ArrayGsE(["排钟", "竹笛", "扬琴", "竖琴"], 4), 0, "排钟（管钟）通过敲击长短不同的悬挂金属管发出不同音高。"), new _M0TP214melody_2dclash4duel8Question(1, "扬琴常见的演奏方式是什么？", new _M0TPB5ArrayGsE(["用琴竹击弦", "用弓持续摩擦", "直接吹管", "拍击鼓膜"], 4), 0, "扬琴使用小槌（琴竹）击弦，属于击弦乐器。"), new _M0TP214melody_2dclash4duel8Question(2, "交响乐团演出中，指挥最主要的工作是什么？", new _M0TPB5ArrayGsE(["售票", "协调演奏与音乐表达", "替每位成员演奏", "记录所有观众名字"], 4), 1, "指挥通过手势与排练协调节拍、力度、进入时机和整体音乐表达。"), new _M0TP214melody_2dclash4duel8Question(2, "合唱中常见 SATB 的 B 代表哪个声部？", new _M0TPB5ArrayGsE(["Bass（低声部）", "Baroque（巴洛克）", "Beat（节拍）", "Bridge（桥段）"], 4), 0, "SATB 是常见混声合唱四声部：女高、女低、男高、男低。"), new _M0TP214melody_2dclash4duel8Question(2, "在小型乐团中，重奏术语“二重奏”表示多少位演奏者？", new _M0TPB5ArrayGsE(["两位", "三位", "四位", "五位"], 4), 0, "二重奏通常指两位音乐表演者或两组独立声部合作。"), new _M0TP214melody_2dclash4duel8Question(2, "将已经录下的声音进行声部平衡、空间和效果调整，通常称为什么？", new _M0TPB5ArrayGsE(["调音", "混音", "视唱", "配弓"], 4), 1, "混音将多条录音轨进行平衡和处理，形成整体声音。"), new _M0TP214melody_2dclash4duel8Question(2, "音乐中反复出现、容易辨认的一小段材料常被称作什么？", new _M0TPB5ArrayGsE(["动机", "谱架", "混响器", "指挥棒"], 4), 0, "动机是可发展、重复或变化的短小音乐材料。"), new _M0TP214melody_2dclash4duel8Question(2, "BPM 这一速度单位的含义是什么？", new _M0TPB5ArrayGsE(["每秒字数", "每分钟拍数", "每分钟演奏人数", "每拍音符种类"], 4), 1, "BPM 即 beats per minute，表示每分钟的拍点数量。"), new _M0TP214melody_2dclash4duel8Question(2, "哪一项最能区分音高相同、响度相近的钢琴与小提琴？", new _M0TPB5ArrayGsE(["音色", "拍号", "休止符", "音名"], 4), 0, "不同振动结构和泛音等因素形成不同音色。"), new _M0TP214melody_2dclash4duel8Question(2, "复调音乐的核心特征通常是什么？", new _M0TPB5ArrayGsE(["只能由独唱者完成", "有多个相对独立的旋律声部", "一定没有节奏", "只能用一件乐器"], 4), 1, "复调以多个相对独立且相互配合的旋律声部为特征。"), new _M0TP214melody_2dclash4duel8Question(2, "对于常见的无伴奏合唱，a cappella 的含义是什么？", new _M0TPB5ArrayGsE(["必须使用钢琴", "主要由人声演唱而不依赖乐器伴奏", "必须演奏打击乐", "音乐速度很快"], 4), 1, "A cappella 常指无乐器伴奏的人声表演。"), new _M0TP214melody_2dclash4duel8Question(2, "从听觉角度说，回声是由于什么现象形成？", new _M0TPB5ArrayGsE(["声波反射", "光线折射", "琴键自动升高", "磁场改变拍号"], 4), 0, "声波遇到表面反射，反射声足够延迟时可听到回声。"), new _M0TP214melody_2dclash4duel8Question(2, "交响乐团中通常由谁负责首席小提琴的演奏与协作职责？", new _M0TPB5ArrayGsE(["首席小提琴手", "钢琴调律师", "售票员", "录音师"], 4), 0, "首席小提琴手在演奏、弓法等方面负责组织协作。"), new _M0TP214melody_2dclash4duel8Question(2, "音乐术语“独奏”通常强调什么？", new _M0TPB5ArrayGsE(["一位演奏者承担主要表演", "演出没有观众", "速度必须极快", "曲目仅有一个音"], 4), 0, "独奏强调一位表演者的主要演奏角色，可以有伴奏。"), new _M0TP214melody_2dclash4duel8Question(2, "即兴演奏与完全照谱演奏的重要差别在哪里？", new _M0TPB5ArrayGsE(["即兴可在演奏中创作或发展内容", "即兴必须使用电脑", "即兴一定没有节奏", "即兴只能使用铜管"], 4), 0, "即兴演奏在一定框架或自由条件下实时创作、变化音乐内容。"), new _M0TP214melody_2dclash4duel8Question(2, "录音中的采样率通常表示什么？", new _M0TPB5ArrayGsE(["每秒测量声音信号的次数", "麦克风的重量", "每分钟播放曲目数", "播放器屏幕亮度"], 4), 0, "数字音频采样率通常以 Hz 计，指每秒采样次数。"), new _M0TP214melody_2dclash4duel8Question(2, "乐团正式排练中“合奏”的核心目的是什么？", new _M0TPB5ArrayGsE(["同时演奏并协调各声部", "只听录音不演奏", "把所有乐器换成同一种", "随意忽略节拍"], 4), 0, "合奏强调多位表演者的同步、配合及整体表达。"), new _M0TP214melody_2dclash4duel8Question(2, "把一段音乐改编成给不同乐器演奏的版本，常涉及什么工作？", new _M0TPB5ArrayGsE(["配器或编曲", "录入电话号码", "调节舞台亮度", "固定所有音量"], 4), 0, "配器与编曲涉及乐器选择、声部安排和表达方式。")], 48);
+var _M0FP215xzy65316_2dlgtm4duel7catalog = new _M0TP215xzy65316_2dlgtm4duel7Catalog(1, new _M0TPB5ArrayGRP215xzy65316_2dlgtm4duel5TrackE([], 0), new _M0TPB5ArrayGsE(["未分类"], 1));
+var _M0FP215xzy65316_2dlgtm4duel2sg = new _M0TP215xzy65316_2dlgtm4duel10CustomGame(0, 2, 0, 0, 0, 0, 12000, 20000, new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGRPB5ArrayGiEE([], 0), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), 0);
+var _M0FP215xzy65316_2dlgtm4duel4game = new _M0TP215xzy65316_2dlgtm4duel5Match(0, 2, 0, 0, 15000, new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGiE([], 0), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), new _M0TPB5ArrayGiE([0, 0], 2), 0);
+var _M0FP215xzy65316_2dlgtm4duel4bank = new _M0TPB5ArrayGRP215xzy65316_2dlgtm4duel8QuestionE([new _M0TP215xzy65316_2dlgtm4duel8Question(0, "钢琴上相邻两个键（不跳过任何键）通常相差什么？", new _M0TPB5ArrayGsE(["半音", "全音", "三度", "八度"], 4), 0, "相邻键的音高距离是一个半音；两个连续半音构成一个全音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "在 4/4 拍的常见记法中，一个小节有几拍？", new _M0TPB5ArrayGsE(["两拍", "三拍", "四拍", "六拍"], 4), 2, "上方数字表示每小节的拍数，下方数字 4 表示四分音符为一拍。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "若四分音符是一拍，通常二分音符占几拍？", new _M0TPB5ArrayGsE(["半拍", "一拍", "两拍", "四拍"], 4), 2, "二分音符的时值是四分音符的两倍。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "下列哪个词最直接表示音乐的快慢？", new _M0TPB5ArrayGsE(["音色", "速度", "调号", "音域"], 4), 1, "速度决定拍子的快慢，通常可用 BPM 表示。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "从一个 C 音到下一个更高的 C 音，是哪个音程？", new _M0TPB5ArrayGsE(["二度", "三度", "五度", "八度"], 4), 3, "相邻同名音之间的距离是八度。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "乐谱上的 p 通常提示演奏者怎样演奏？", new _M0TPB5ArrayGsE(["较轻", "较响", "越来越快", "完全停下"], 4), 0, "p 是 piano 的缩写，通常表示较轻的力度。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "乐谱上的 f 通常表示什么？", new _M0TPB5ArrayGsE(["渐慢", "较响", "休止", "反复一次"], 4), 1, "f 是 forte 的缩写，通常表示较响的力度。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "用来记录音乐中静默时长的记号叫什么？", new _M0TPB5ArrayGsE(["调号", "休止符", "连音线", "拍号"], 4), 1, "休止符表示在规定时值内不发音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "常见五线谱由几条平行横线构成？", new _M0TPB5ArrayGsE(["四条", "五条", "六条", "七条"], 4), 1, "五线谱包括五条线和四个线间，用于定位音高。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "渐强常用哪个音乐术语表示？", new _M0TPB5ArrayGsE(["Crescendo", "Adagio", "Staccato", "Da capo"], 4), 0, "Crescendo 意为逐渐增强力度。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "下列哪一项是节拍器的主要用途？", new _M0TPB5ArrayGsE(["判断乐器材质", "提供稳定的拍点", "修改歌词", "自动选择调性"], 4), 1, "节拍器帮助演奏者建立和保持稳定节拍。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "升号通常使一个音如何变化？", new _M0TPB5ArrayGsE(["降低半音", "升高全音", "升高半音", "保持音高不变"], 4), 2, "升号通常使其作用的音升高半音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "降号通常使一个音如何变化？", new _M0TPB5ArrayGsE(["升高半音", "降低半音", "降低一个八度", "保持音高不变"], 4), 1, "降号通常使其作用的音降低半音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "当音乐标记 legato 时，常见要求是什么？", new _M0TPB5ArrayGsE(["各音连贯", "各音断开", "极快速度", "完全无声"], 4), 0, "Legato 意为连奏，强调音与音之间的连贯。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "常见的 A4 标准音高通常是多少赫兹？", new _M0TPB5ArrayGsE(["220", "330", "440", "880"], 4), 2, "现代常用标准音 A4 多取 440 Hz，具体演奏标准可能有所不同。"), new _M0TP215xzy65316_2dlgtm4duel8Question(0, "在相同条件下，音的频率越高，通常听感怎样？", new _M0TPB5ArrayGsE(["音高越低", "声音一定越响", "音高越高", "时值一定越长"], 4), 2, "频率与音高密切相关；响度与持续时间是不同属性。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "哪件乐器通常通过弓摩擦琴弦发声？", new _M0TPB5ArrayGsE(["小提琴", "长笛", "小号", "木鱼"], 4), 0, "小提琴是常见弓弦乐器，也可以拨弦发音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "长笛在交响乐队中通常属于哪个乐器组？", new _M0TPB5ArrayGsE(["弦乐组", "铜管组", "木管组", "打击乐组"], 4), 2, "长笛虽然多用金属制作，但按发音结构与演奏方式归入木管。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "小号主要通过什么方式激发振动？", new _M0TPB5ArrayGsE(["敲击琴键", "吹奏并振动双唇", "摩擦琴弦", "拉动手风箱"], 4), 1, "小号属于铜管乐器，演奏者通过双唇振动产生音，再由管体共鸣。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "现代标准钢琴一般有多少个琴键？", new _M0TPB5ArrayGsE(["61", "76", "88", "96"], 4), 2, "现代标准钢琴通常有 88 键；其他键数的乐器也存在。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "古筝属于哪一类中国传统乐器？", new _M0TPB5ArrayGsE(["拨弦乐器", "双簧管乐器", "膜鸣打击乐器", "铜管乐器"], 4), 0, "古筝以拨动琴弦发声，筝码可用于调节琴弦的有效长度和音高。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "二胡通常有几根弦？", new _M0TPB5ArrayGsE(["一根", "两根", "四根", "六根"], 4), 1, "二胡的常规结构有两根弦，弓毛通常夹在两弦之间。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "标准的常见六弦吉他有几根弦？", new _M0TPB5ArrayGsE(["四根", "五根", "六根", "八根"], 4), 2, "常见标准吉他有六根弦；也有其他弦数的变体。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "木琴发声主要依靠什么？", new _M0TPB5ArrayGsE(["木质音板被敲击", "管内空气被吹动", "弓弦摩擦", "电子振荡器"], 4), 0, "木琴的主要发音部件是按不同音高排列的木质音板。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "管风琴的典型传统发声机制是什么？", new _M0TPB5ArrayGsE(["琴槌击弦", "拨动金属片", "风通过不同音管", "两片铜碟碰撞"], 4), 2, "传统管风琴用送入音管的气流发声。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "在常见的四件西洋弓弦乐器中，哪个音域最低？", new _M0TPB5ArrayGsE(["小提琴", "中提琴", "大提琴", "低音提琴"], 4), 3, "低音提琴一般承担更低的音域，是乐队的重要低音基础。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "手风琴的风箱有什么关键作用？", new _M0TPB5ArrayGsE(["给簧片供给气流", "给琴弦增加张力", "直接敲击音板", "稳定电源电压"], 4), 0, "风箱使空气通过簧片，推动簧片振动发声。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "双簧管的发声关键部件是什么？", new _M0TPB5ArrayGsE(["琴弓", "双簧片", "金属音板", "磁性拾音器"], 4), 1, "双簧管通过两片簧片相互振动来激发管内空气。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "下列哪种乐器常用踏板调节鼓膜张力来改变音高？", new _M0TPB5ArrayGsE(["三角铁", "定音鼓", "响板", "铃鼓"], 4), 1, "现代定音鼓通常配有踏板调音机构，用于改变鼓膜张力。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "唢呐在常见分类中属于什么乐器？", new _M0TPB5ArrayGsE(["吹奏乐器", "拨弦乐器", "键盘乐器", "拉弦乐器"], 4), 0, "唢呐是具有双簧发音结构的传统吹奏乐器。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "下列哪种乐器以一系列长短不同的金属管，通过敲击发声？", new _M0TPB5ArrayGsE(["排钟", "竹笛", "扬琴", "竖琴"], 4), 0, "排钟（管钟）通过敲击长短不同的悬挂金属管发出不同音高。"), new _M0TP215xzy65316_2dlgtm4duel8Question(1, "扬琴常见的演奏方式是什么？", new _M0TPB5ArrayGsE(["用琴竹击弦", "用弓持续摩擦", "直接吹管", "拍击鼓膜"], 4), 0, "扬琴使用小槌（琴竹）击弦，属于击弦乐器。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "交响乐团演出中，指挥最主要的工作是什么？", new _M0TPB5ArrayGsE(["售票", "协调演奏与音乐表达", "替每位成员演奏", "记录所有观众名字"], 4), 1, "指挥通过手势与排练协调节拍、力度、进入时机和整体音乐表达。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "合唱中常见 SATB 的 B 代表哪个声部？", new _M0TPB5ArrayGsE(["Bass（低声部）", "Baroque（巴洛克）", "Beat（节拍）", "Bridge（桥段）"], 4), 0, "SATB 是常见混声合唱四声部：女高、女低、男高、男低。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "在小型乐团中，重奏术语“二重奏”表示多少位演奏者？", new _M0TPB5ArrayGsE(["两位", "三位", "四位", "五位"], 4), 0, "二重奏通常指两位音乐表演者或两组独立声部合作。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "将已经录下的声音进行声部平衡、空间和效果调整，通常称为什么？", new _M0TPB5ArrayGsE(["调音", "混音", "视唱", "配弓"], 4), 1, "混音将多条录音轨进行平衡和处理，形成整体声音。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "音乐中反复出现、容易辨认的一小段材料常被称作什么？", new _M0TPB5ArrayGsE(["动机", "谱架", "混响器", "指挥棒"], 4), 0, "动机是可发展、重复或变化的短小音乐材料。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "BPM 这一速度单位的含义是什么？", new _M0TPB5ArrayGsE(["每秒字数", "每分钟拍数", "每分钟演奏人数", "每拍音符种类"], 4), 1, "BPM 即 beats per minute，表示每分钟的拍点数量。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "哪一项最能区分音高相同、响度相近的钢琴与小提琴？", new _M0TPB5ArrayGsE(["音色", "拍号", "休止符", "音名"], 4), 0, "不同振动结构和泛音等因素形成不同音色。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "复调音乐的核心特征通常是什么？", new _M0TPB5ArrayGsE(["只能由独唱者完成", "有多个相对独立的旋律声部", "一定没有节奏", "只能用一件乐器"], 4), 1, "复调以多个相对独立且相互配合的旋律声部为特征。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "对于常见的无伴奏合唱，a cappella 的含义是什么？", new _M0TPB5ArrayGsE(["必须使用钢琴", "主要由人声演唱而不依赖乐器伴奏", "必须演奏打击乐", "音乐速度很快"], 4), 1, "A cappella 常指无乐器伴奏的人声表演。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "从听觉角度说，回声是由于什么现象形成？", new _M0TPB5ArrayGsE(["声波反射", "光线折射", "琴键自动升高", "磁场改变拍号"], 4), 0, "声波遇到表面反射，反射声足够延迟时可听到回声。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "交响乐团中通常由谁负责首席小提琴的演奏与协作职责？", new _M0TPB5ArrayGsE(["首席小提琴手", "钢琴调律师", "售票员", "录音师"], 4), 0, "首席小提琴手在演奏、弓法等方面负责组织协作。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "音乐术语“独奏”通常强调什么？", new _M0TPB5ArrayGsE(["一位演奏者承担主要表演", "演出没有观众", "速度必须极快", "曲目仅有一个音"], 4), 0, "独奏强调一位表演者的主要演奏角色，可以有伴奏。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "即兴演奏与完全照谱演奏的重要差别在哪里？", new _M0TPB5ArrayGsE(["即兴可在演奏中创作或发展内容", "即兴必须使用电脑", "即兴一定没有节奏", "即兴只能使用铜管"], 4), 0, "即兴演奏在一定框架或自由条件下实时创作、变化音乐内容。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "录音中的采样率通常表示什么？", new _M0TPB5ArrayGsE(["每秒测量声音信号的次数", "麦克风的重量", "每分钟播放曲目数", "播放器屏幕亮度"], 4), 0, "数字音频采样率通常以 Hz 计，指每秒采样次数。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "乐团正式排练中“合奏”的核心目的是什么？", new _M0TPB5ArrayGsE(["同时演奏并协调各声部", "只听录音不演奏", "把所有乐器换成同一种", "随意忽略节拍"], 4), 0, "合奏强调多位表演者的同步、配合及整体表达。"), new _M0TP215xzy65316_2dlgtm4duel8Question(2, "把一段音乐改编成给不同乐器演奏的版本，常涉及什么工作？", new _M0TPB5ArrayGsE(["配器或编曲", "录入电话号码", "调节舞台亮度", "固定所有音量"], 4), 0, "配器与编曲涉及乐器选择、声部安排和表达方式。")], 48);
 var _M0MPC16string6String4trimN6recordS417 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-function _M0MPC15array5Array6bufferGRP214melody_2dclash4duel8QuestionE(self) {
+function _M0MPC15array5Array6bufferGRP215xzy65316_2dlgtm4duel8QuestionE(self) {
   return self.buf;
 }
 function _M0MPC15array5Array6bufferGiE(self) {
@@ -454,7 +454,7 @@ function _M0MPC16string10StringView8find__by(self, pred) {
 function _M0MPC16string6String8find__by(self, pred) {
   return _M0MPC16string10StringView8find__by(new _M0TPC16string10StringView(self, 0, self.length), pred);
 }
-function _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(self) {
+function _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(self) {
   return self.len;
 }
 function _M0MPC15array5Array6lengthGiE(self) {
@@ -484,7 +484,7 @@ function _M0MPC15array5Array8capacityGiE(self) {
   return _M0MPC15array5Array6bufferGiE(self).length;
 }
 function _M0MPC15array5Array8capacityGsE(self) {
-  return _M0MPC15array5Array6bufferGRP214melody_2dclash4duel8QuestionE(self).length;
+  return _M0MPC15array5Array6bufferGRP215xzy65316_2dlgtm4duel8QuestionE(self).length;
 }
 function _M0MPC15array5Array14resize__bufferGiE(self, new_capacity) {
   const old_buf = self.buf;
@@ -521,7 +521,7 @@ function _M0MPC15array5Array4pushGiE(self, value) {
   self.len = length + 1 | 0;
 }
 function _M0MPC15array5Array4pushGsE(self, value) {
-  if (self.len === _M0MPC15array5Array6bufferGRP214melody_2dclash4duel8QuestionE(self).length) {
+  if (self.len === _M0MPC15array5Array6bufferGRP215xzy65316_2dlgtm4duel8QuestionE(self).length) {
     _M0MPC15array5Array7reallocGsE(self, self.len + 1 | 0);
   }
   const length = self.len;
@@ -849,9 +849,9 @@ function _M0MPC16string6String9to__lower(self) {
 function _M0IPC13int3IntPB4Show10to__string(self) {
   return _M0MPC13int3Int18to__string_2einner(self, 10);
 }
-function _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(self, index) {
+function _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(self, index) {
   const len = self.len;
-  return index >= 0 && index < len ? _M0MPC15array5Array6bufferGRP214melody_2dclash4duel8QuestionE(self)[index] : $panic();
+  return index >= 0 && index < len ? _M0MPC15array5Array6bufferGRP215xzy65316_2dlgtm4duel8QuestionE(self)[index] : $panic();
 }
 function _M0MPC15array5Array2atGiE(self, index) {
   const len = self.len;
@@ -870,19 +870,19 @@ function _M0MPC15array5Array3setGiE(self, index, value) {
 function _M0MPC15array5Array3setGsE(self, index, value) {
   const len = self.len;
   if (index >= 0 && index < len) {
-    _M0MPC15array5Array6bufferGRP214melody_2dclash4duel8QuestionE(self)[index] = value;
+    _M0MPC15array5Array6bufferGRP215xzy65316_2dlgtm4duel8QuestionE(self)[index] = value;
     return;
   } else {
     $panic();
     return;
   }
 }
-function _M0FP214melody_2dclash4duel11find__track(id) {
+function _M0FP215xzy65316_2dlgtm4duel11find__track(id) {
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      if (_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).id === id) {
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      if (_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).id === id) {
         return i;
       }
       _tmp = i + 1 | 0;
@@ -893,12 +893,12 @@ function _M0FP214melody_2dclash4duel11find__track(id) {
   }
   return -1;
 }
-function _M0FP214melody_2dclash4duel14find__category(name) {
+function _M0FP215xzy65316_2dlgtm4duel14find__category(name) {
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories)) {
-      if (_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories, i) === name) {
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories)) {
+      if (_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories, i) === name) {
         return i;
       }
       _tmp = i + 1 | 0;
@@ -909,45 +909,45 @@ function _M0FP214melody_2dclash4duel14find__category(name) {
   }
   return -1;
 }
-function _M0FP214melody_2dclash4duel21song__category__count() {
-  return _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories);
+function _M0FP215xzy65316_2dlgtm4duel21song__category__count() {
+  return _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories);
 }
-function _M0FP214melody_2dclash4duel18song__category__at(i) {
-  return i < 0 || i >= _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories) ? "" : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories, i);
+function _M0FP215xzy65316_2dlgtm4duel18song__category__at(i) {
+  return i < 0 || i >= _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories) ? "" : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories, i);
 }
-function _M0FP214melody_2dclash4duel4tidy(s) {
+function _M0FP215xzy65316_2dlgtm4duel4tidy(s) {
   return _M0MPC16string10StringView9to__owned(_M0MPC16string6String11trim__space(s));
 }
-function _M0FP214melody_2dclash4duel12valid__label(s, max) {
+function _M0FP215xzy65316_2dlgtm4duel12valid__label(s, max) {
   return _M0IP016_24default__implPB2Eq10not__equalGsE(s, "") && s.length <= max;
 }
-function _M0FP214melody_2dclash4duel19song__add__category(name) {
-  const name$2 = _M0FP214melody_2dclash4duel4tidy(name);
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel19song__add__category(name) {
+  const name$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(name);
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  if (!_M0FP214melody_2dclash4duel12valid__label(name$2, 50) || (_M0FP214melody_2dclash4duel14find__category(name$2) >= 0 || _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories) >= 50)) {
+  if (!_M0FP215xzy65316_2dlgtm4duel12valid__label(name$2, 50) || (_M0FP215xzy65316_2dlgtm4duel14find__category(name$2) >= 0 || _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories) >= 50)) {
     return -1;
   }
-  _M0MPC15array5Array4pushGsE(_M0FP214melody_2dclash4duel7catalog.categories, name$2);
+  _M0MPC15array5Array4pushGsE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories, name$2);
   return 0;
 }
-function _M0FP214melody_2dclash4duel22song__rename__category(old, name) {
-  const name$2 = _M0FP214melody_2dclash4duel4tidy(name);
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel22song__rename__category(old, name) {
+  const name$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(name);
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  const i = _M0FP214melody_2dclash4duel14find__category(old);
-  if (i <= 0 || (!_M0FP214melody_2dclash4duel12valid__label(name$2, 50) || _M0FP214melody_2dclash4duel14find__category(name$2) >= 0)) {
+  const i = _M0FP215xzy65316_2dlgtm4duel14find__category(old);
+  if (i <= 0 || (!_M0FP215xzy65316_2dlgtm4duel12valid__label(name$2, 50) || _M0FP215xzy65316_2dlgtm4duel14find__category(name$2) >= 0)) {
     return -1;
   }
-  _M0MPC15array5Array3setGsE(_M0FP214melody_2dclash4duel7catalog.categories, i, name$2);
+  _M0MPC15array5Array3setGsE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories, i, name$2);
   let _tmp = 0;
   while (true) {
     const j = _tmp;
-    if (j < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      if (_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, j).category === old) {
-        _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, j).category = name$2;
+    if (j < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      if (_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, j).category === old) {
+        _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, j).category = name$2;
       }
       _tmp = j + 1 | 0;
       continue;
@@ -957,11 +957,11 @@ function _M0FP214melody_2dclash4duel22song__rename__category(old, name) {
   }
   return 0;
 }
-function _M0FP214melody_2dclash4duel22song__remove__category(name) {
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel22song__remove__category(name) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  const i = _M0FP214melody_2dclash4duel14find__category(name);
+  const i = _M0FP215xzy65316_2dlgtm4duel14find__category(name);
   if (i <= 0) {
     return -1;
   }
@@ -969,9 +969,9 @@ function _M0FP214melody_2dclash4duel22song__remove__category(name) {
   let _tmp = 0;
   while (true) {
     const j = _tmp;
-    if (j < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories)) {
+    if (j < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories)) {
       if (j !== i) {
-        _M0MPC15array5Array4pushGsE(next, _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.categories, j));
+        _M0MPC15array5Array4pushGsE(next, _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.categories, j));
       }
       _tmp = j + 1 | 0;
       continue;
@@ -979,13 +979,13 @@ function _M0FP214melody_2dclash4duel22song__remove__category(name) {
       break;
     }
   }
-  _M0FP214melody_2dclash4duel7catalog.categories = next;
+  _M0FP215xzy65316_2dlgtm4duel7catalog.categories = next;
   let _tmp$2 = 0;
   while (true) {
     const j = _tmp$2;
-    if (j < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      if (_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, j).category === name) {
-        _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, j).category = "未分类";
+    if (j < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      if (_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, j).category === name) {
+        _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, j).category = "未分类";
       }
       _tmp$2 = j + 1 | 0;
       continue;
@@ -995,16 +995,16 @@ function _M0FP214melody_2dclash4duel22song__remove__category(name) {
   }
   return 0;
 }
-function _M0FP214melody_2dclash4duel10title__key(s) {
-  return _M0MPC16string6String9to__lower(_M0FP214melody_2dclash4duel4tidy(s));
+function _M0FP215xzy65316_2dlgtm4duel10title__key(s) {
+  return _M0MPC16string6String9to__lower(_M0FP215xzy65316_2dlgtm4duel4tidy(s));
 }
-function _M0FP214melody_2dclash4duel16title__available(title, ignore) {
+function _M0FP215xzy65316_2dlgtm4duel16title__available(title, ignore) {
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      const t = _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i);
-      if (t.id !== ignore && _M0FP214melody_2dclash4duel10title__key(t.title) === _M0FP214melody_2dclash4duel10title__key(title)) {
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      const t = _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i);
+      if (t.id !== ignore && _M0FP215xzy65316_2dlgtm4duel10title__key(t.title) === _M0FP215xzy65316_2dlgtm4duel10title__key(title)) {
         return false;
       }
       _tmp = i + 1 | 0;
@@ -1015,54 +1015,54 @@ function _M0FP214melody_2dclash4duel16title__available(title, ignore) {
   }
   return true;
 }
-function _M0FP214melody_2dclash4duel15valid__metadata(title, artist, genre, category, ignore) {
-  return _M0FP214melody_2dclash4duel12valid__label(title, 80) && (_M0FP214melody_2dclash4duel12valid__label(artist, 80) && (_M0FP214melody_2dclash4duel12valid__label(genre, 50) && (_M0FP214melody_2dclash4duel14find__category(category) >= 0 && _M0FP214melody_2dclash4duel16title__available(title, ignore))));
+function _M0FP215xzy65316_2dlgtm4duel15valid__metadata(title, artist, genre, category, ignore) {
+  return _M0FP215xzy65316_2dlgtm4duel12valid__label(title, 80) && (_M0FP215xzy65316_2dlgtm4duel12valid__label(artist, 80) && (_M0FP215xzy65316_2dlgtm4duel12valid__label(genre, 50) && (_M0FP215xzy65316_2dlgtm4duel14find__category(category) >= 0 && _M0FP215xzy65316_2dlgtm4duel16title__available(title, ignore))));
 }
-function _M0FP214melody_2dclash4duel16song__add__track(title, artist, genre, category) {
-  const title$2 = _M0FP214melody_2dclash4duel4tidy(title);
-  const artist$2 = _M0FP214melody_2dclash4duel4tidy(artist);
-  const genre$2 = _M0FP214melody_2dclash4duel4tidy(genre);
-  const category$2 = _M0FP214melody_2dclash4duel4tidy(category);
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel16song__add__track(title, artist, genre, category) {
+  const title$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(title);
+  const artist$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(artist);
+  const genre$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(genre);
+  const category$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(category);
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  if (_M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks) >= 200 || !_M0FP214melody_2dclash4duel15valid__metadata(title$2, artist$2, genre$2, category$2, -1)) {
+  if (_M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks) >= 200 || !_M0FP215xzy65316_2dlgtm4duel15valid__metadata(title$2, artist$2, genre$2, category$2, -1)) {
     return -1;
   }
-  const id = _M0FP214melody_2dclash4duel7catalog.next_id;
-  _M0FP214melody_2dclash4duel7catalog.next_id = id + 1 | 0;
-  _M0MPC15array5Array4pushGsE(_M0FP214melody_2dclash4duel7catalog.tracks, new _M0TP214melody_2dclash4duel5Track(id, title$2, artist$2, genre$2, category$2));
+  const id = _M0FP215xzy65316_2dlgtm4duel7catalog.next_id;
+  _M0FP215xzy65316_2dlgtm4duel7catalog.next_id = id + 1 | 0;
+  _M0MPC15array5Array4pushGsE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, new _M0TP215xzy65316_2dlgtm4duel5Track(id, title$2, artist$2, genre$2, category$2));
   return id;
 }
-function _M0FP214melody_2dclash4duel17song__edit__track(id, title, artist, genre, category) {
-  const title$2 = _M0FP214melody_2dclash4duel4tidy(title);
-  const artist$2 = _M0FP214melody_2dclash4duel4tidy(artist);
-  const genre$2 = _M0FP214melody_2dclash4duel4tidy(genre);
-  const category$2 = _M0FP214melody_2dclash4duel4tidy(category);
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel17song__edit__track(id, title, artist, genre, category) {
+  const title$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(title);
+  const artist$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(artist);
+  const genre$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(genre);
+  const category$2 = _M0FP215xzy65316_2dlgtm4duel4tidy(category);
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  const i = _M0FP214melody_2dclash4duel11find__track(id);
-  if (i < 0 || !_M0FP214melody_2dclash4duel15valid__metadata(title$2, artist$2, genre$2, category$2, id)) {
+  const i = _M0FP215xzy65316_2dlgtm4duel11find__track(id);
+  if (i < 0 || !_M0FP215xzy65316_2dlgtm4duel15valid__metadata(title$2, artist$2, genre$2, category$2, id)) {
     return -1;
   }
-  _M0MPC15array5Array3setGsE(_M0FP214melody_2dclash4duel7catalog.tracks, i, new _M0TP214melody_2dclash4duel5Track(id, title$2, artist$2, genre$2, category$2));
+  _M0MPC15array5Array3setGsE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i, new _M0TP215xzy65316_2dlgtm4duel5Track(id, title$2, artist$2, genre$2, category$2));
   return 0;
 }
-function _M0FP214melody_2dclash4duel19song__remove__track(id) {
-  if (_M0FP214melody_2dclash4duel2sg.phase > 0 && _M0FP214melody_2dclash4duel2sg.phase < 4) {
+function _M0FP215xzy65316_2dlgtm4duel19song__remove__track(id) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase > 0 && _M0FP215xzy65316_2dlgtm4duel2sg.phase < 4) {
     return -3;
   }
-  if (_M0FP214melody_2dclash4duel11find__track(id) < 0) {
+  if (_M0FP215xzy65316_2dlgtm4duel11find__track(id) < 0) {
     return -1;
   }
-  const next = new _M0TPB5ArrayGRP214melody_2dclash4duel5TrackE([], 0);
+  const next = new _M0TPB5ArrayGRP215xzy65316_2dlgtm4duel5TrackE([], 0);
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      if (_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).id !== id) {
-        _M0MPC15array5Array4pushGsE(next, _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i));
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      if (_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).id !== id) {
+        _M0MPC15array5Array4pushGsE(next, _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i));
       }
       _tmp = i + 1 | 0;
       continue;
@@ -1070,38 +1070,38 @@ function _M0FP214melody_2dclash4duel19song__remove__track(id) {
       break;
     }
   }
-  _M0FP214melody_2dclash4duel7catalog.tracks = next;
+  _M0FP215xzy65316_2dlgtm4duel7catalog.tracks = next;
   return 0;
 }
-function _M0FP214melody_2dclash4duel18song__track__count() {
-  return _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks);
+function _M0FP215xzy65316_2dlgtm4duel18song__track__count() {
+  return _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks);
 }
-function _M0FP214melody_2dclash4duel12song__id__at(i) {
-  return i < 0 || i >= _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks) ? -1 : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).id;
+function _M0FP215xzy65316_2dlgtm4duel12song__id__at(i) {
+  return i < 0 || i >= _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks) ? -1 : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).id;
 }
-function _M0FP214melody_2dclash4duel11song__title(id) {
-  const i = _M0FP214melody_2dclash4duel11find__track(id);
-  return i < 0 ? "" : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).title;
+function _M0FP215xzy65316_2dlgtm4duel11song__title(id) {
+  const i = _M0FP215xzy65316_2dlgtm4duel11find__track(id);
+  return i < 0 ? "" : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).title;
 }
-function _M0FP214melody_2dclash4duel12song__artist(id) {
-  const i = _M0FP214melody_2dclash4duel11find__track(id);
-  return i < 0 ? "" : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).artist;
+function _M0FP215xzy65316_2dlgtm4duel12song__artist(id) {
+  const i = _M0FP215xzy65316_2dlgtm4duel11find__track(id);
+  return i < 0 ? "" : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).artist;
 }
-function _M0FP214melody_2dclash4duel11song__genre(id) {
-  const i = _M0FP214melody_2dclash4duel11find__track(id);
-  return i < 0 ? "" : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).genre;
+function _M0FP215xzy65316_2dlgtm4duel11song__genre(id) {
+  const i = _M0FP215xzy65316_2dlgtm4duel11find__track(id);
+  return i < 0 ? "" : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).genre;
 }
-function _M0FP214melody_2dclash4duel14song__category(id) {
-  const i = _M0FP214melody_2dclash4duel11find__track(id);
-  return i < 0 ? "" : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i).category;
+function _M0FP215xzy65316_2dlgtm4duel14song__category(id) {
+  const i = _M0FP215xzy65316_2dlgtm4duel11find__track(id);
+  return i < 0 ? "" : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i).category;
 }
-function _M0FP214melody_2dclash4duel8matching(artist, genre, category) {
+function _M0FP215xzy65316_2dlgtm4duel8matching(artist, genre, category) {
   const result = new _M0TPB5ArrayGiE([], 0);
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks)) {
-      const t = _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel7catalog.tracks, i);
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks)) {
+      const t = _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel7catalog.tracks, i);
       if ((artist === "" || artist === t.artist) && ((genre === "" || genre === t.genre) && (category === "" || category === t.category))) {
         _M0MPC15array5Array4pushGiE(result, t.id);
       }
@@ -1113,17 +1113,17 @@ function _M0FP214melody_2dclash4duel8matching(artist, genre, category) {
   }
   return result;
 }
-function _M0FP214melody_2dclash4duel17song__pool__count(artist, genre, category) {
-  return _M0MPC15array5Array6lengthGiE(_M0FP214melody_2dclash4duel8matching(artist, genre, category));
+function _M0FP215xzy65316_2dlgtm4duel17song__pool__count(artist, genre, category) {
+  return _M0MPC15array5Array6lengthGiE(_M0FP215xzy65316_2dlgtm4duel8matching(artist, genre, category));
 }
-function _M0FP214melody_2dclash4duel10rand__step(seed) {
+function _M0FP215xzy65316_2dlgtm4duel10rand__step(seed) {
   const _tmp = (Math.imul(seed, 25173) | 0) + 13849 | 0;
   if (65521 === 0) {
     $panic();
   }
   return _tmp % 65521 | 0;
 }
-function _M0FP214melody_2dclash4duel12shuffle__ids(input, seed) {
+function _M0FP215xzy65316_2dlgtm4duel12shuffle__ids(input, seed) {
   const copy = new _M0TPB5ArrayGiE([], 0);
   let _tmp = 0;
   while (true) {
@@ -1148,7 +1148,7 @@ function _M0FP214melody_2dclash4duel12shuffle__ids(input, seed) {
   while (true) {
     const i = _tmp$3;
     if (i > 0) {
-      r.val = _M0FP214melody_2dclash4duel10rand__step(r.val);
+      r.val = _M0FP215xzy65316_2dlgtm4duel10rand__step(r.val);
       const _tmp$4 = r.val;
       const _tmp$5 = i + 1 | 0;
       if (_tmp$5 === 0) {
@@ -1166,17 +1166,17 @@ function _M0FP214melody_2dclash4duel12shuffle__ids(input, seed) {
   }
   return copy;
 }
-function _M0FP214melody_2dclash4duel11song__start(players, rounds, level, artist, genre, category, seed) {
+function _M0FP215xzy65316_2dlgtm4duel11song__start(players, rounds, level, artist, genre, category, seed) {
   if (players < 1 || (players > 2 || (rounds < 1 || (rounds > 8 || (level < 0 || level > 2))))) {
     return -1;
   }
-  const pool = _M0FP214melody_2dclash4duel8matching(artist, genre, category);
+  const pool = _M0FP215xzy65316_2dlgtm4duel8matching(artist, genre, category);
   const count = level === 0 ? 3 : 4;
   const n = Math.imul(players, rounds) | 0;
   if (_M0MPC15array5Array6lengthGiE(pool) < count || _M0MPC15array5Array6lengthGiE(pool) < n) {
     return -2;
   }
-  const order = _M0FP214melody_2dclash4duel12shuffle__ids(pool, seed);
+  const order = _M0FP215xzy65316_2dlgtm4duel12shuffle__ids(pool, seed);
   const selected = new _M0TPB5ArrayGiE([], 0);
   const options = new _M0TPB5ArrayGRPB5ArrayGiEE([], 0);
   if (65521 === 0) {
@@ -1207,8 +1207,8 @@ function _M0FP214melody_2dclash4duel11song__start(players, rounds, level, artist
           break;
         }
       }
-      r.val = _M0FP214melody_2dclash4duel10rand__step(r.val);
-      const shuffled = _M0FP214melody_2dclash4duel12shuffle__ids(others, r.val);
+      r.val = _M0FP215xzy65316_2dlgtm4duel10rand__step(r.val);
+      const shuffled = _M0FP215xzy65316_2dlgtm4duel12shuffle__ids(others, r.val);
       const candidate = new _M0TPB5ArrayGiE([correct], 1);
       let _tmp$4 = 0;
       while (true) {
@@ -1221,93 +1221,93 @@ function _M0FP214melody_2dclash4duel11song__start(players, rounds, level, artist
           break;
         }
       }
-      r.val = _M0FP214melody_2dclash4duel10rand__step(r.val);
-      _M0MPC15array5Array4pushGsE(options, _M0FP214melody_2dclash4duel12shuffle__ids(candidate, r.val));
+      r.val = _M0FP215xzy65316_2dlgtm4duel10rand__step(r.val);
+      _M0MPC15array5Array4pushGsE(options, _M0FP215xzy65316_2dlgtm4duel12shuffle__ids(candidate, r.val));
       _tmp$2 = i + 1 | 0;
       continue;
     } else {
       break;
     }
   }
-  _M0FP214melody_2dclash4duel2sg.phase = 1;
-  _M0FP214melody_2dclash4duel2sg.players = players;
-  _M0FP214melody_2dclash4duel2sg.starter = 0;
-  _M0FP214melody_2dclash4duel2sg.turns = n;
-  _M0FP214melody_2dclash4duel2sg.cursor = 0;
-  _M0FP214melody_2dclash4duel2sg.level = level;
-  _M0FP214melody_2dclash4duel2sg.clip_ms = level === 0 ? 12000 : level === 1 ? 7000 : 3000;
-  _M0FP214melody_2dclash4duel2sg.limit_ms = level === 0 ? 20000 : level === 1 ? 15000 : 10000;
-  _M0FP214melody_2dclash4duel2sg.order = selected;
-  _M0FP214melody_2dclash4duel2sg.opts = options;
-  _M0FP214melody_2dclash4duel2sg.score = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel2sg.hits = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel2sg.done = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel2sg.last = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.phase = 1;
+  _M0FP215xzy65316_2dlgtm4duel2sg.players = players;
+  _M0FP215xzy65316_2dlgtm4duel2sg.starter = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.turns = n;
+  _M0FP215xzy65316_2dlgtm4duel2sg.cursor = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.level = level;
+  _M0FP215xzy65316_2dlgtm4duel2sg.clip_ms = level === 0 ? 12000 : level === 1 ? 7000 : 3000;
+  _M0FP215xzy65316_2dlgtm4duel2sg.limit_ms = level === 0 ? 20000 : level === 1 ? 15000 : 10000;
+  _M0FP215xzy65316_2dlgtm4duel2sg.order = selected;
+  _M0FP215xzy65316_2dlgtm4duel2sg.opts = options;
+  _M0FP215xzy65316_2dlgtm4duel2sg.score = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel2sg.hits = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel2sg.done = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel2sg.last = 0;
   return 0;
 }
-function _M0FP214melody_2dclash4duel12song__cancel() {
-  _M0FP214melody_2dclash4duel2sg.phase = 0;
-  _M0FP214melody_2dclash4duel2sg.turns = 0;
-  _M0FP214melody_2dclash4duel2sg.cursor = 0;
-  _M0FP214melody_2dclash4duel2sg.order = new _M0TPB5ArrayGiE([], 0);
-  _M0FP214melody_2dclash4duel2sg.opts = new _M0TPB5ArrayGRPB5ArrayGiEE([], 0);
+function _M0FP215xzy65316_2dlgtm4duel12song__cancel() {
+  _M0FP215xzy65316_2dlgtm4duel2sg.phase = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.turns = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.cursor = 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.order = new _M0TPB5ArrayGiE([], 0);
+  _M0FP215xzy65316_2dlgtm4duel2sg.opts = new _M0TPB5ArrayGRPB5ArrayGiEE([], 0);
 }
-function _M0FP214melody_2dclash4duel11song__phase() {
-  return _M0FP214melody_2dclash4duel2sg.phase;
+function _M0FP215xzy65316_2dlgtm4duel11song__phase() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.phase;
 }
-function _M0FP214melody_2dclash4duel18song__set__starter(player) {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 1 || (_M0FP214melody_2dclash4duel2sg.cursor !== 0 || (player < 0 || player >= _M0FP214melody_2dclash4duel2sg.players))) {
+function _M0FP215xzy65316_2dlgtm4duel18song__set__starter(player) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 1 || (_M0FP215xzy65316_2dlgtm4duel2sg.cursor !== 0 || (player < 0 || player >= _M0FP215xzy65316_2dlgtm4duel2sg.players))) {
     return -1;
   }
-  _M0FP214melody_2dclash4duel2sg.starter = player;
+  _M0FP215xzy65316_2dlgtm4duel2sg.starter = player;
   return 0;
 }
-function _M0FP214melody_2dclash4duel21song__current__player() {
-  const _tmp = _M0FP214melody_2dclash4duel2sg.cursor + _M0FP214melody_2dclash4duel2sg.starter | 0;
-  const _tmp$2 = _M0FP214melody_2dclash4duel2sg.players;
+function _M0FP215xzy65316_2dlgtm4duel21song__current__player() {
+  const _tmp = _M0FP215xzy65316_2dlgtm4duel2sg.cursor + _M0FP215xzy65316_2dlgtm4duel2sg.starter | 0;
+  const _tmp$2 = _M0FP215xzy65316_2dlgtm4duel2sg.players;
   if (_tmp$2 === 0) {
     $panic();
   }
   return _tmp % _tmp$2 | 0;
 }
-function _M0FP214melody_2dclash4duel11song__round() {
-  const _tmp = _M0FP214melody_2dclash4duel2sg.cursor;
-  const _tmp$2 = _M0FP214melody_2dclash4duel2sg.players;
+function _M0FP215xzy65316_2dlgtm4duel11song__round() {
+  const _tmp = _M0FP215xzy65316_2dlgtm4duel2sg.cursor;
+  const _tmp$2 = _M0FP215xzy65316_2dlgtm4duel2sg.players;
   if (_tmp$2 === 0) {
     $panic();
   }
   return (_tmp / _tmp$2 | 0) + 1 | 0;
 }
-function _M0FP214melody_2dclash4duel11song__turns() {
-  return _M0FP214melody_2dclash4duel2sg.turns;
+function _M0FP215xzy65316_2dlgtm4duel11song__turns() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.turns;
 }
-function _M0FP214melody_2dclash4duel13song__players() {
-  return _M0FP214melody_2dclash4duel2sg.players;
+function _M0FP215xzy65316_2dlgtm4duel13song__players() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.players;
 }
-function _M0FP214melody_2dclash4duel14song__clip__ms() {
-  return _M0FP214melody_2dclash4duel2sg.clip_ms;
+function _M0FP215xzy65316_2dlgtm4duel14song__clip__ms() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.clip_ms;
 }
-function _M0FP214melody_2dclash4duel15song__limit__ms() {
-  return _M0FP214melody_2dclash4duel2sg.limit_ms;
+function _M0FP215xzy65316_2dlgtm4duel15song__limit__ms() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.limit_ms;
 }
-function _M0FP214melody_2dclash4duel17song__current__id() {
-  return _M0FP214melody_2dclash4duel2sg.cursor < _M0FP214melody_2dclash4duel2sg.turns ? _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.order, _M0FP214melody_2dclash4duel2sg.cursor) : -1;
+function _M0FP215xzy65316_2dlgtm4duel17song__current__id() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.cursor < _M0FP215xzy65316_2dlgtm4duel2sg.turns ? _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.order, _M0FP215xzy65316_2dlgtm4duel2sg.cursor) : -1;
 }
-function _M0FP214melody_2dclash4duel19song__option__count() {
-  return _M0FP214melody_2dclash4duel2sg.cursor < _M0FP214melody_2dclash4duel2sg.turns ? _M0MPC15array5Array6lengthGiE(_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel2sg.opts, _M0FP214melody_2dclash4duel2sg.cursor)) : 0;
+function _M0FP215xzy65316_2dlgtm4duel19song__option__count() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.cursor < _M0FP215xzy65316_2dlgtm4duel2sg.turns ? _M0MPC15array5Array6lengthGiE(_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel2sg.opts, _M0FP215xzy65316_2dlgtm4duel2sg.cursor)) : 0;
 }
-function _M0FP214melody_2dclash4duel19song__option__title(i) {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 2 && _M0FP214melody_2dclash4duel2sg.phase !== 3 || (i < 0 || i >= _M0FP214melody_2dclash4duel19song__option__count())) {
+function _M0FP215xzy65316_2dlgtm4duel19song__option__title(i) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 2 && _M0FP215xzy65316_2dlgtm4duel2sg.phase !== 3 || (i < 0 || i >= _M0FP215xzy65316_2dlgtm4duel19song__option__count())) {
     return "";
   }
-  return _M0FP214melody_2dclash4duel11song__title(_M0MPC15array5Array2atGiE(_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel2sg.opts, _M0FP214melody_2dclash4duel2sg.cursor), i));
+  return _M0FP215xzy65316_2dlgtm4duel11song__title(_M0MPC15array5Array2atGiE(_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel2sg.opts, _M0FP215xzy65316_2dlgtm4duel2sg.cursor), i));
 }
-function _M0FP214melody_2dclash4duel19song__answer__index() {
+function _M0FP215xzy65316_2dlgtm4duel19song__answer__index() {
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0FP214melody_2dclash4duel19song__option__count()) {
-      if (_M0MPC15array5Array2atGiE(_M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel2sg.opts, _M0FP214melody_2dclash4duel2sg.cursor), i) === _M0FP214melody_2dclash4duel17song__current__id()) {
+    if (i < _M0FP215xzy65316_2dlgtm4duel19song__option__count()) {
+      if (_M0MPC15array5Array2atGiE(_M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel2sg.opts, _M0FP215xzy65316_2dlgtm4duel2sg.cursor), i) === _M0FP215xzy65316_2dlgtm4duel17song__current__id()) {
         return i;
       }
       _tmp = i + 1 | 0;
@@ -1318,61 +1318,61 @@ function _M0FP214melody_2dclash4duel19song__answer__index() {
   }
   return -1;
 }
-function _M0FP214melody_2dclash4duel12song__reveal() {
-  return _M0FP214melody_2dclash4duel2sg.phase === 3 ? _M0FP214melody_2dclash4duel19song__answer__index() : -1;
+function _M0FP215xzy65316_2dlgtm4duel12song__reveal() {
+  return _M0FP215xzy65316_2dlgtm4duel2sg.phase === 3 ? _M0FP215xzy65316_2dlgtm4duel19song__answer__index() : -1;
 }
-function _M0FP214melody_2dclash4duel11song__ready(player) {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 1 || player !== _M0FP214melody_2dclash4duel21song__current__player()) {
+function _M0FP215xzy65316_2dlgtm4duel11song__ready(player) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 1 || player !== _M0FP215xzy65316_2dlgtm4duel21song__current__player()) {
     return -1;
   }
-  _M0FP214melody_2dclash4duel2sg.phase = 2;
+  _M0FP215xzy65316_2dlgtm4duel2sg.phase = 2;
   return 0;
 }
-function _M0FP214melody_2dclash4duel12song__submit(player, choice, elapsed) {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 2 || (player !== _M0FP214melody_2dclash4duel21song__current__player() || (choice < -1 || (choice >= _M0FP214melody_2dclash4duel19song__option__count() || elapsed < 0)))) {
+function _M0FP215xzy65316_2dlgtm4duel12song__submit(player, choice, elapsed) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 2 || (player !== _M0FP215xzy65316_2dlgtm4duel21song__current__player() || (choice < -1 || (choice >= _M0FP215xzy65316_2dlgtm4duel19song__option__count() || elapsed < 0)))) {
     return -1;
   }
-  const hit = choice >= 0 && (elapsed < _M0FP214melody_2dclash4duel2sg.limit_ms && choice === _M0FP214melody_2dclash4duel19song__answer__index());
+  const hit = choice >= 0 && (elapsed < _M0FP215xzy65316_2dlgtm4duel2sg.limit_ms && choice === _M0FP215xzy65316_2dlgtm4duel19song__answer__index());
   const points = hit ? 100 : 0;
   if (hit) {
-    _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel2sg.hits, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, player) + 1 | 0);
+    _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, player) + 1 | 0);
   }
-  _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel2sg.score, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.score, player) + points | 0);
-  _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel2sg.done, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.done, player) + 1 | 0);
-  _M0FP214melody_2dclash4duel2sg.last = points;
-  _M0FP214melody_2dclash4duel2sg.phase = 3;
+  _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel2sg.score, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.score, player) + points | 0);
+  _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel2sg.done, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.done, player) + 1 | 0);
+  _M0FP215xzy65316_2dlgtm4duel2sg.last = points;
+  _M0FP215xzy65316_2dlgtm4duel2sg.phase = 3;
   return points;
 }
-function _M0FP214melody_2dclash4duel13song__advance() {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 3) {
+function _M0FP215xzy65316_2dlgtm4duel13song__advance() {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 3) {
     return -1;
   }
-  _M0FP214melody_2dclash4duel2sg.cursor = _M0FP214melody_2dclash4duel2sg.cursor + 1 | 0;
-  _M0FP214melody_2dclash4duel2sg.phase = _M0FP214melody_2dclash4duel2sg.cursor === _M0FP214melody_2dclash4duel2sg.turns ? 4 : 1;
+  _M0FP215xzy65316_2dlgtm4duel2sg.cursor = _M0FP215xzy65316_2dlgtm4duel2sg.cursor + 1 | 0;
+  _M0FP215xzy65316_2dlgtm4duel2sg.phase = _M0FP215xzy65316_2dlgtm4duel2sg.cursor === _M0FP215xzy65316_2dlgtm4duel2sg.turns ? 4 : 1;
   return 0;
 }
-function _M0FP214melody_2dclash4duel11song__score(i) {
-  return i < 0 || i >= _M0FP214melody_2dclash4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.score, i);
+function _M0FP215xzy65316_2dlgtm4duel11song__score(i) {
+  return i < 0 || i >= _M0FP215xzy65316_2dlgtm4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.score, i);
 }
-function _M0FP214melody_2dclash4duel10song__hits(i) {
-  return i < 0 || i >= _M0FP214melody_2dclash4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, i);
+function _M0FP215xzy65316_2dlgtm4duel10song__hits(i) {
+  return i < 0 || i >= _M0FP215xzy65316_2dlgtm4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, i);
 }
-function _M0FP214melody_2dclash4duel10song__done(i) {
-  return i < 0 || i >= _M0FP214melody_2dclash4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.done, i);
+function _M0FP215xzy65316_2dlgtm4duel10song__done(i) {
+  return i < 0 || i >= _M0FP215xzy65316_2dlgtm4duel2sg.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.done, i);
 }
-function _M0FP214melody_2dclash4duel12song__winner() {
-  if (_M0FP214melody_2dclash4duel2sg.phase !== 4) {
+function _M0FP215xzy65316_2dlgtm4duel12song__winner() {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.phase !== 4) {
     return -2;
   }
-  if (_M0FP214melody_2dclash4duel2sg.players === 1) {
+  if (_M0FP215xzy65316_2dlgtm4duel2sg.players === 1) {
     return 0;
   }
-  return _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, 0) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, 1) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel2sg.hits, 0) ? 1 : -1;
+  return _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, 0) > _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, 1) > _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel2sg.hits, 0) ? 1 : -1;
 }
-function _M0FP214melody_2dclash4duel10bank__size() {
-  return _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel4bank);
+function _M0FP215xzy65316_2dlgtm4duel10bank__size() {
+  return _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel4bank);
 }
-function _M0FP214melody_2dclash4duel12start__match(players, rounds, category, ms, seed) {
+function _M0FP215xzy65316_2dlgtm4duel12start__match(players, rounds, category, ms, seed) {
   if (players < 1 || (players > 2 || (rounds < 1 || (rounds > 10 || (category < -1 || (category > 2 || (ms < 5000 || ms > 60000))))))) {
     return -1;
   }
@@ -1380,8 +1380,8 @@ function _M0FP214melody_2dclash4duel12start__match(players, rounds, category, ms
   let _tmp = 0;
   while (true) {
     const i = _tmp;
-    if (i < _M0MPC15array5Array6lengthGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel4bank)) {
-      if (category === -1 || category === _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel4bank, i).cat) {
+    if (i < _M0MPC15array5Array6lengthGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel4bank)) {
+      if (category === -1 || category === _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel4bank, i).cat) {
         _M0MPC15array5Array4pushGiE(pool, i);
       }
       _tmp = i + 1 | 0;
@@ -1405,7 +1405,7 @@ function _M0FP214melody_2dclash4duel12start__match(players, rounds, category, ms
   while (true) {
     const i = _tmp$3;
     if (i > 0) {
-      r.val = _M0FP214melody_2dclash4duel10rand__step(r.val);
+      r.val = _M0FP215xzy65316_2dlgtm4duel10rand__step(r.val);
       const _tmp$4 = r.val;
       const _tmp$5 = i + 1 | 0;
       if (_tmp$5 === 0) {
@@ -1428,7 +1428,7 @@ function _M0FP214melody_2dclash4duel12start__match(players, rounds, category, ms
     const i = _tmp$4;
     if (i < (Math.imul(rounds, players) | 0)) {
       _M0MPC15array5Array4pushGiE(order, _M0MPC15array5Array2atGiE(pool, i));
-      r.val = _M0FP214melody_2dclash4duel10rand__step(r.val);
+      r.val = _M0FP215xzy65316_2dlgtm4duel10rand__step(r.val);
       const _tmp$5 = r.val;
       if (4 === 0) {
         $panic();
@@ -1440,134 +1440,134 @@ function _M0FP214melody_2dclash4duel12start__match(players, rounds, category, ms
       break;
     }
   }
-  _M0FP214melody_2dclash4duel4game.players = players;
-  _M0FP214melody_2dclash4duel4game.turns = Math.imul(rounds, players) | 0;
-  _M0FP214melody_2dclash4duel4game.cursor = 0;
-  _M0FP214melody_2dclash4duel4game.ms = ms;
-  _M0FP214melody_2dclash4duel4game.order = order;
-  _M0FP214melody_2dclash4duel4game.shifts = shifts;
-  _M0FP214melody_2dclash4duel4game.scores = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel4game.corrects = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel4game.done = new _M0TPB5ArrayGiE([0, 0], 2);
-  _M0FP214melody_2dclash4duel4game.last_points = 0;
-  _M0FP214melody_2dclash4duel4game.phase = 1;
+  _M0FP215xzy65316_2dlgtm4duel4game.players = players;
+  _M0FP215xzy65316_2dlgtm4duel4game.turns = Math.imul(rounds, players) | 0;
+  _M0FP215xzy65316_2dlgtm4duel4game.cursor = 0;
+  _M0FP215xzy65316_2dlgtm4duel4game.ms = ms;
+  _M0FP215xzy65316_2dlgtm4duel4game.order = order;
+  _M0FP215xzy65316_2dlgtm4duel4game.shifts = shifts;
+  _M0FP215xzy65316_2dlgtm4duel4game.scores = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel4game.corrects = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel4game.done = new _M0TPB5ArrayGiE([0, 0], 2);
+  _M0FP215xzy65316_2dlgtm4duel4game.last_points = 0;
+  _M0FP215xzy65316_2dlgtm4duel4game.phase = 1;
   return 0;
 }
-function _M0FP214melody_2dclash4duel5phase() {
-  return _M0FP214melody_2dclash4duel4game.phase;
+function _M0FP215xzy65316_2dlgtm4duel5phase() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.phase;
 }
-function _M0FP214melody_2dclash4duel15current__player() {
-  const _tmp = _M0FP214melody_2dclash4duel4game.cursor;
-  const _tmp$2 = _M0FP214melody_2dclash4duel4game.players;
+function _M0FP215xzy65316_2dlgtm4duel15current__player() {
+  const _tmp = _M0FP215xzy65316_2dlgtm4duel4game.cursor;
+  const _tmp$2 = _M0FP215xzy65316_2dlgtm4duel4game.players;
   if (_tmp$2 === 0) {
     $panic();
   }
   return _tmp % _tmp$2 | 0;
 }
-function _M0FP214melody_2dclash4duel14current__round() {
-  const _tmp = _M0FP214melody_2dclash4duel4game.cursor;
-  const _tmp$2 = _M0FP214melody_2dclash4duel4game.players;
+function _M0FP215xzy65316_2dlgtm4duel14current__round() {
+  const _tmp = _M0FP215xzy65316_2dlgtm4duel4game.cursor;
+  const _tmp$2 = _M0FP215xzy65316_2dlgtm4duel4game.players;
   if (_tmp$2 === 0) {
     $panic();
   }
   return (_tmp / _tmp$2 | 0) + 1 | 0;
 }
-function _M0FP214melody_2dclash4duel12total__turns() {
-  return _M0FP214melody_2dclash4duel4game.turns;
+function _M0FP215xzy65316_2dlgtm4duel12total__turns() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.turns;
 }
-function _M0FP214melody_2dclash4duel13player__count() {
-  return _M0FP214melody_2dclash4duel4game.players;
+function _M0FP215xzy65316_2dlgtm4duel13player__count() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.players;
 }
-function _M0FP214melody_2dclash4duel12duration__ms() {
-  return _M0FP214melody_2dclash4duel4game.ms;
+function _M0FP215xzy65316_2dlgtm4duel12duration__ms() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.ms;
 }
-function _M0FP214melody_2dclash4duel12question__id() {
-  return _M0FP214melody_2dclash4duel4game.cursor >= _M0FP214melody_2dclash4duel4game.turns ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.order, _M0FP214melody_2dclash4duel4game.cursor);
+function _M0FP215xzy65316_2dlgtm4duel12question__id() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.cursor >= _M0FP215xzy65316_2dlgtm4duel4game.turns ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.order, _M0FP215xzy65316_2dlgtm4duel4game.cursor);
 }
-function _M0FP214melody_2dclash4duel8question() {
-  const q = _M0FP214melody_2dclash4duel12question__id();
-  return q < 0 ? _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel4bank, 0) : _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_M0FP214melody_2dclash4duel4bank, q);
+function _M0FP215xzy65316_2dlgtm4duel8question() {
+  const q = _M0FP215xzy65316_2dlgtm4duel12question__id();
+  return q < 0 ? _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel4bank, 0) : _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_M0FP215xzy65316_2dlgtm4duel4bank, q);
 }
-function _M0FP214melody_2dclash4duel14question__text() {
-  return _M0FP214melody_2dclash4duel4game.phase === 2 || _M0FP214melody_2dclash4duel4game.phase === 3 ? _M0FP214melody_2dclash4duel8question().prompt : "";
+function _M0FP215xzy65316_2dlgtm4duel14question__text() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.phase === 2 || _M0FP215xzy65316_2dlgtm4duel4game.phase === 3 ? _M0FP215xzy65316_2dlgtm4duel8question().prompt : "";
 }
-function _M0FP214melody_2dclash4duel18question__category() {
-  return _M0FP214melody_2dclash4duel4game.phase === 2 || _M0FP214melody_2dclash4duel4game.phase === 3 ? _M0FP214melody_2dclash4duel8question().cat : -1;
+function _M0FP215xzy65316_2dlgtm4duel18question__category() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.phase === 2 || _M0FP215xzy65316_2dlgtm4duel4game.phase === 3 ? _M0FP215xzy65316_2dlgtm4duel8question().cat : -1;
 }
-function _M0FP214melody_2dclash4duel12choice__text(index) {
-  if (_M0FP214melody_2dclash4duel4game.phase !== 2 && _M0FP214melody_2dclash4duel4game.phase !== 3 || (index < 0 || index > 3)) {
+function _M0FP215xzy65316_2dlgtm4duel12choice__text(index) {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.phase !== 2 && _M0FP215xzy65316_2dlgtm4duel4game.phase !== 3 || (index < 0 || index > 3)) {
     return "";
   }
-  const _tmp = _M0FP214melody_2dclash4duel8question().choices;
-  const _tmp$2 = index + _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.shifts, _M0FP214melody_2dclash4duel4game.cursor) | 0;
+  const _tmp = _M0FP215xzy65316_2dlgtm4duel8question().choices;
+  const _tmp$2 = index + _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.shifts, _M0FP215xzy65316_2dlgtm4duel4game.cursor) | 0;
   if (4 === 0) {
     $panic();
   }
-  return _M0MPC15array5Array2atGRP214melody_2dclash4duel8QuestionE(_tmp, _tmp$2 % 4 | 0);
+  return _M0MPC15array5Array2atGRP215xzy65316_2dlgtm4duel8QuestionE(_tmp, _tmp$2 % 4 | 0);
 }
-function _M0FP214melody_2dclash4duel13answer__index() {
-  const _tmp = (_M0FP214melody_2dclash4duel8question().correct - _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.shifts, _M0FP214melody_2dclash4duel4game.cursor) | 0) + 4 | 0;
+function _M0FP215xzy65316_2dlgtm4duel13answer__index() {
+  const _tmp = (_M0FP215xzy65316_2dlgtm4duel8question().correct - _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.shifts, _M0FP215xzy65316_2dlgtm4duel4game.cursor) | 0) + 4 | 0;
   if (4 === 0) {
     $panic();
   }
   return _tmp % 4 | 0;
 }
-function _M0FP214melody_2dclash4duel15correct__choice() {
-  return _M0FP214melody_2dclash4duel4game.phase === 3 ? _M0FP214melody_2dclash4duel13answer__index() : -1;
+function _M0FP215xzy65316_2dlgtm4duel15correct__choice() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.phase === 3 ? _M0FP215xzy65316_2dlgtm4duel13answer__index() : -1;
 }
-function _M0FP214melody_2dclash4duel11explanation() {
-  return _M0FP214melody_2dclash4duel4game.phase === 3 ? _M0FP214melody_2dclash4duel8question().explain : "";
+function _M0FP215xzy65316_2dlgtm4duel11explanation() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.phase === 3 ? _M0FP215xzy65316_2dlgtm4duel8question().explain : "";
 }
-function _M0FP214melody_2dclash4duel5ready(player) {
-  if (_M0FP214melody_2dclash4duel4game.phase !== 1 || player !== _M0FP214melody_2dclash4duel15current__player()) {
+function _M0FP215xzy65316_2dlgtm4duel5ready(player) {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.phase !== 1 || player !== _M0FP215xzy65316_2dlgtm4duel15current__player()) {
     return -1;
   }
-  _M0FP214melody_2dclash4duel4game.phase = 2;
+  _M0FP215xzy65316_2dlgtm4duel4game.phase = 2;
   return 0;
 }
-function _M0FP214melody_2dclash4duel6submit(player, choice, elapsed) {
-  if (_M0FP214melody_2dclash4duel4game.phase !== 2 || (player !== _M0FP214melody_2dclash4duel15current__player() || (choice < -1 || (choice > 3 || elapsed < 0)))) {
+function _M0FP215xzy65316_2dlgtm4duel6submit(player, choice, elapsed) {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.phase !== 2 || (player !== _M0FP215xzy65316_2dlgtm4duel15current__player() || (choice < -1 || (choice > 3 || elapsed < 0)))) {
     return -1;
   }
-  const hit = elapsed < _M0FP214melody_2dclash4duel4game.ms && (choice >= 0 && choice === _M0FP214melody_2dclash4duel13answer__index());
+  const hit = elapsed < _M0FP215xzy65316_2dlgtm4duel4game.ms && (choice >= 0 && choice === _M0FP215xzy65316_2dlgtm4duel13answer__index());
   const points = hit ? 100 : 0;
   if (hit) {
-    _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel4game.corrects, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, player) + 1 | 0);
+    _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, player) + 1 | 0);
   }
-  _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel4game.scores, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, player) + points | 0);
-  _M0MPC15array5Array3setGiE(_M0FP214melody_2dclash4duel4game.done, player, _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.done, player) + 1 | 0);
-  _M0FP214melody_2dclash4duel4game.last_points = points;
-  _M0FP214melody_2dclash4duel4game.phase = 3;
+  _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel4game.scores, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.scores, player) + points | 0);
+  _M0MPC15array5Array3setGiE(_M0FP215xzy65316_2dlgtm4duel4game.done, player, _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.done, player) + 1 | 0);
+  _M0FP215xzy65316_2dlgtm4duel4game.last_points = points;
+  _M0FP215xzy65316_2dlgtm4duel4game.phase = 3;
   return points;
 }
-function _M0FP214melody_2dclash4duel7advance() {
-  if (_M0FP214melody_2dclash4duel4game.phase !== 3) {
+function _M0FP215xzy65316_2dlgtm4duel7advance() {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.phase !== 3) {
     return -1;
   }
-  _M0FP214melody_2dclash4duel4game.cursor = _M0FP214melody_2dclash4duel4game.cursor + 1 | 0;
-  _M0FP214melody_2dclash4duel4game.phase = _M0FP214melody_2dclash4duel4game.cursor === _M0FP214melody_2dclash4duel4game.turns ? 4 : 1;
+  _M0FP215xzy65316_2dlgtm4duel4game.cursor = _M0FP215xzy65316_2dlgtm4duel4game.cursor + 1 | 0;
+  _M0FP215xzy65316_2dlgtm4duel4game.phase = _M0FP215xzy65316_2dlgtm4duel4game.cursor === _M0FP215xzy65316_2dlgtm4duel4game.turns ? 4 : 1;
   return 0;
 }
-function _M0FP214melody_2dclash4duel5score(player) {
-  return player < 0 || player >= _M0FP214melody_2dclash4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.scores, player);
+function _M0FP215xzy65316_2dlgtm4duel5score(player) {
+  return player < 0 || player >= _M0FP215xzy65316_2dlgtm4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.scores, player);
 }
-function _M0FP214melody_2dclash4duel14correct__count(player) {
-  return player < 0 || player >= _M0FP214melody_2dclash4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, player);
+function _M0FP215xzy65316_2dlgtm4duel14correct__count(player) {
+  return player < 0 || player >= _M0FP215xzy65316_2dlgtm4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, player);
 }
-function _M0FP214melody_2dclash4duel11done__count(player) {
-  return player < 0 || player >= _M0FP214melody_2dclash4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.done, player);
+function _M0FP215xzy65316_2dlgtm4duel11done__count(player) {
+  return player < 0 || player >= _M0FP215xzy65316_2dlgtm4duel4game.players ? -1 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.done, player);
 }
-function _M0FP214melody_2dclash4duel12last__points() {
-  return _M0FP214melody_2dclash4duel4game.last_points;
+function _M0FP215xzy65316_2dlgtm4duel12last__points() {
+  return _M0FP215xzy65316_2dlgtm4duel4game.last_points;
 }
-function _M0FP214melody_2dclash4duel6winner() {
-  if (_M0FP214melody_2dclash4duel4game.phase !== 4) {
+function _M0FP215xzy65316_2dlgtm4duel6winner() {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.phase !== 4) {
     return -2;
   }
-  if (_M0FP214melody_2dclash4duel4game.players === 1) {
+  if (_M0FP215xzy65316_2dlgtm4duel4game.players === 1) {
     return 0;
   }
-  return _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 0) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 1) > _M0MPC15array5Array2atGiE(_M0FP214melody_2dclash4duel4game.corrects, 0) ? 1 : -1;
+  return _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, 0) > _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, 1) ? 0 : _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, 1) > _M0MPC15array5Array2atGiE(_M0FP215xzy65316_2dlgtm4duel4game.corrects, 0) ? 1 : -1;
 }
-export { _M0FP214melody_2dclash4duel21song__category__count as song_category_count, _M0FP214melody_2dclash4duel18song__category__at as song_category_at, _M0FP214melody_2dclash4duel19song__add__category as song_add_category, _M0FP214melody_2dclash4duel22song__rename__category as song_rename_category, _M0FP214melody_2dclash4duel22song__remove__category as song_remove_category, _M0FP214melody_2dclash4duel16song__add__track as song_add_track, _M0FP214melody_2dclash4duel17song__edit__track as song_edit_track, _M0FP214melody_2dclash4duel19song__remove__track as song_remove_track, _M0FP214melody_2dclash4duel18song__track__count as song_track_count, _M0FP214melody_2dclash4duel12song__id__at as song_id_at, _M0FP214melody_2dclash4duel11song__title as song_title, _M0FP214melody_2dclash4duel12song__artist as song_artist, _M0FP214melody_2dclash4duel11song__genre as song_genre, _M0FP214melody_2dclash4duel14song__category as song_category, _M0FP214melody_2dclash4duel17song__pool__count as song_pool_count, _M0FP214melody_2dclash4duel11song__start as song_start, _M0FP214melody_2dclash4duel12song__cancel as song_cancel, _M0FP214melody_2dclash4duel11song__phase as song_phase, _M0FP214melody_2dclash4duel18song__set__starter as song_set_starter, _M0FP214melody_2dclash4duel21song__current__player as song_current_player, _M0FP214melody_2dclash4duel11song__round as song_round, _M0FP214melody_2dclash4duel11song__turns as song_turns, _M0FP214melody_2dclash4duel13song__players as song_players, _M0FP214melody_2dclash4duel14song__clip__ms as song_clip_ms, _M0FP214melody_2dclash4duel15song__limit__ms as song_limit_ms, _M0FP214melody_2dclash4duel17song__current__id as song_current_id, _M0FP214melody_2dclash4duel19song__option__count as song_option_count, _M0FP214melody_2dclash4duel19song__option__title as song_option_title, _M0FP214melody_2dclash4duel12song__reveal as song_reveal, _M0FP214melody_2dclash4duel11song__ready as song_ready, _M0FP214melody_2dclash4duel12song__submit as song_submit, _M0FP214melody_2dclash4duel13song__advance as song_advance, _M0FP214melody_2dclash4duel11song__score as song_score, _M0FP214melody_2dclash4duel10song__hits as song_hits, _M0FP214melody_2dclash4duel10song__done as song_done, _M0FP214melody_2dclash4duel12song__winner as song_winner, _M0FP214melody_2dclash4duel10bank__size as bank_size, _M0FP214melody_2dclash4duel12start__match as start_match, _M0FP214melody_2dclash4duel5phase as phase, _M0FP214melody_2dclash4duel15current__player as current_player, _M0FP214melody_2dclash4duel14current__round as current_round, _M0FP214melody_2dclash4duel12total__turns as total_turns, _M0FP214melody_2dclash4duel13player__count as player_count, _M0FP214melody_2dclash4duel12duration__ms as duration_ms, _M0FP214melody_2dclash4duel12question__id as question_id, _M0FP214melody_2dclash4duel14question__text as question_text, _M0FP214melody_2dclash4duel18question__category as question_category, _M0FP214melody_2dclash4duel12choice__text as choice_text, _M0FP214melody_2dclash4duel15correct__choice as correct_choice, _M0FP214melody_2dclash4duel11explanation as explanation, _M0FP214melody_2dclash4duel5ready as ready, _M0FP214melody_2dclash4duel6submit as submit, _M0FP214melody_2dclash4duel7advance as advance, _M0FP214melody_2dclash4duel5score as score, _M0FP214melody_2dclash4duel14correct__count as correct_count, _M0FP214melody_2dclash4duel11done__count as done_count, _M0FP214melody_2dclash4duel12last__points as last_points, _M0FP214melody_2dclash4duel6winner as winner }
+export { _M0FP215xzy65316_2dlgtm4duel21song__category__count as song_category_count, _M0FP215xzy65316_2dlgtm4duel18song__category__at as song_category_at, _M0FP215xzy65316_2dlgtm4duel19song__add__category as song_add_category, _M0FP215xzy65316_2dlgtm4duel22song__rename__category as song_rename_category, _M0FP215xzy65316_2dlgtm4duel22song__remove__category as song_remove_category, _M0FP215xzy65316_2dlgtm4duel16song__add__track as song_add_track, _M0FP215xzy65316_2dlgtm4duel17song__edit__track as song_edit_track, _M0FP215xzy65316_2dlgtm4duel19song__remove__track as song_remove_track, _M0FP215xzy65316_2dlgtm4duel18song__track__count as song_track_count, _M0FP215xzy65316_2dlgtm4duel12song__id__at as song_id_at, _M0FP215xzy65316_2dlgtm4duel11song__title as song_title, _M0FP215xzy65316_2dlgtm4duel12song__artist as song_artist, _M0FP215xzy65316_2dlgtm4duel11song__genre as song_genre, _M0FP215xzy65316_2dlgtm4duel14song__category as song_category, _M0FP215xzy65316_2dlgtm4duel17song__pool__count as song_pool_count, _M0FP215xzy65316_2dlgtm4duel11song__start as song_start, _M0FP215xzy65316_2dlgtm4duel12song__cancel as song_cancel, _M0FP215xzy65316_2dlgtm4duel11song__phase as song_phase, _M0FP215xzy65316_2dlgtm4duel18song__set__starter as song_set_starter, _M0FP215xzy65316_2dlgtm4duel21song__current__player as song_current_player, _M0FP215xzy65316_2dlgtm4duel11song__round as song_round, _M0FP215xzy65316_2dlgtm4duel11song__turns as song_turns, _M0FP215xzy65316_2dlgtm4duel13song__players as song_players, _M0FP215xzy65316_2dlgtm4duel14song__clip__ms as song_clip_ms, _M0FP215xzy65316_2dlgtm4duel15song__limit__ms as song_limit_ms, _M0FP215xzy65316_2dlgtm4duel17song__current__id as song_current_id, _M0FP215xzy65316_2dlgtm4duel19song__option__count as song_option_count, _M0FP215xzy65316_2dlgtm4duel19song__option__title as song_option_title, _M0FP215xzy65316_2dlgtm4duel12song__reveal as song_reveal, _M0FP215xzy65316_2dlgtm4duel11song__ready as song_ready, _M0FP215xzy65316_2dlgtm4duel12song__submit as song_submit, _M0FP215xzy65316_2dlgtm4duel13song__advance as song_advance, _M0FP215xzy65316_2dlgtm4duel11song__score as song_score, _M0FP215xzy65316_2dlgtm4duel10song__hits as song_hits, _M0FP215xzy65316_2dlgtm4duel10song__done as song_done, _M0FP215xzy65316_2dlgtm4duel12song__winner as song_winner, _M0FP215xzy65316_2dlgtm4duel10bank__size as bank_size, _M0FP215xzy65316_2dlgtm4duel12start__match as start_match, _M0FP215xzy65316_2dlgtm4duel5phase as phase, _M0FP215xzy65316_2dlgtm4duel15current__player as current_player, _M0FP215xzy65316_2dlgtm4duel14current__round as current_round, _M0FP215xzy65316_2dlgtm4duel12total__turns as total_turns, _M0FP215xzy65316_2dlgtm4duel13player__count as player_count, _M0FP215xzy65316_2dlgtm4duel12duration__ms as duration_ms, _M0FP215xzy65316_2dlgtm4duel12question__id as question_id, _M0FP215xzy65316_2dlgtm4duel14question__text as question_text, _M0FP215xzy65316_2dlgtm4duel18question__category as question_category, _M0FP215xzy65316_2dlgtm4duel12choice__text as choice_text, _M0FP215xzy65316_2dlgtm4duel15correct__choice as correct_choice, _M0FP215xzy65316_2dlgtm4duel11explanation as explanation, _M0FP215xzy65316_2dlgtm4duel5ready as ready, _M0FP215xzy65316_2dlgtm4duel6submit as submit, _M0FP215xzy65316_2dlgtm4duel7advance as advance, _M0FP215xzy65316_2dlgtm4duel5score as score, _M0FP215xzy65316_2dlgtm4duel14correct__count as correct_count, _M0FP215xzy65316_2dlgtm4duel11done__count as done_count, _M0FP215xzy65316_2dlgtm4duel12last__points as last_points, _M0FP215xzy65316_2dlgtm4duel6winner as winner }
 //# sourceMappingURL=duel.js.map

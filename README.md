@@ -33,7 +33,7 @@ python3 build-demo.py
 node qa-custom.mjs
 ```
 
-实际构建 Moon 0.1.20261218 (6ec65ea 2026-12-18)；官方 CLI archive SHA256 验证通过，标准库来自官方HTTPS、未取得独立核心库校验值。SDK 未打入本包，不改用户系统配置。
+实际构建 Moon 0.1.20261218 (6ec65ea 2026-12-18)，编译器 moonc v1.0.0-rc3+59b6157b9 (2026-12-22)；官方 CLI archive SHA256 验证通过，标准库来自官方HTTPS、未取得独立核心库校验值。SDK 未打入本包，不改用户系统配置。
 - moon check: 0 errors（兼容性、未使用字段等警告）
 - moon test: 11/11 通过；同设备音频与 LAN 文字均按正确数分胜负，速度不影响得分，同正确数平局。
 - moon build 和 build-demo.py 实际产生离线 HTML。
@@ -42,7 +42,7 @@ node qa-custom.mjs
 - 实体浏览器音频解码与播放、两部手机真 Wi-Fi 测试仍待做；不声称已用真实歌曲试听或跨设备音频测试。没有产生或读取音乐。
 
 ## 持续集成
-仓库配置 GitHub Actions 标准 Linux 运行器，执行 MoonBit check/test/build、离线页面打包和四组 Node 验收测试；未确认 CI 运行结果前，以本地测试记录为准。
+仓库配置 GitHub Actions 标准 Linux 运行器，执行 MoonBit check/test/build、离线页面打包和四组 Node 验收测试；2026-12-26 的公开 CI [运行记录](https://github.com/xzy65316-lgtm/MelodyClash-MoonBit/actions/runs/51899930258) 已通过（moonc v1.0.0-rc3，11/11 MoonBit 测试及四组 Node 验收通过）。本次模块名称和发布元数据调整后，在同一工具链上再次本地复跑通过。
 
 比赛进行期间曲库由 MoonBit 锁定，防止回合中的答案或类别被改写；退出或结算后可继续编辑。
 
@@ -59,3 +59,7 @@ node qa-custom.mjs
 LAN 文字房主可结束房间并轮换 PIN，自动使旧座位失效，便于聚会换下一组好友。
 
 界面支持键盘和焦点切换：交接聚焦“播放”、播放成功后聚焦首选项（数字键1–4也可作答）、公布答案后聚焦下一步、结算聚焦结果标题；正确答案/本人选择有文字标识，不只依赖颜色。
+
+## Mooncakes 模块
+
+模块名：`xzy65316-lgtm/duel`，版本 0.1.0，MIT 原创核心及其他许可说明见 LICENSE、THIRD-PARTY-NOTICES.md。模块需要 JS 目标；源码包不包含任何歌曲或 SDK。

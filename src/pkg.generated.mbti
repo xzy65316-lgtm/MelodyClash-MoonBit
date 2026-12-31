@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "melody-clash/duel"
+package "xzy65316-lgtm/duel"
 
 // Values
 pub fn advance() -> Int32
